@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mango Musztarda 67</title>
+<style>
+  :root{
+    --bg:#faf9f7; --card:#ffffff; --ink:#1c1a17; --muted:#6b655c;
+    --line:#e7e2da; --accent:#ff5a00; --accent-soft:#fff0e6;
+    --k:#fff1c9; --kb:#e9c85a; --warn:#ffe1de; --warnb:#e8837a;
+    --skill:#eef3ff; --skillb:#b9c8ef; --skillink:#2c4bb0;
+    --good:#e6f5ec; --goodb:#8fcea8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:110px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--skillink); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{
+    position:sticky; top:0; z-index:50; background:rgba(250,249,247,.94);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    padding:12px 20px 10px;
+  }
+  .htop{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; max-width:1180px; margin:0 auto}
+  .htop h1{font-size:19px; margin:0; letter-spacing:-.2px}
+  .htop .sub{color:var(--muted); font-size:13px}
+  .searchrow{max-width:1180px; margin:9px auto 0; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  #q{
+    flex:1 1 340px; min-width:0; padding:10px 12px; font-size:15px;
+    border:1.5px solid var(--line); border-radius:9px; background:#fff; outline:none;
+  }
+  #q:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .btn{
+    padding:9px 12px; font-size:13px; border:1.5px solid var(--line); background:#fff;
+    border-radius:9px; cursor:pointer; color:var(--ink); white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+  #count{font-size:13px; color:var(--muted); min-width:74px}
+
+  main{max-width:1180px; margin:0 auto; padding:22px 20px 80px}
+
+  .intro{
+    background:var(--accent-soft); border:1px solid #ffd9c2; border-radius:12px;
+    padding:14px 16px; margin-bottom:20px; font-size:14px; color:#5a3b28;
+  }
+  .intro b{color:#3a2417}
+
+  /* Spis treści */
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 16px; margin-bottom:26px;
+  }
+  nav.toc h2{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px}
+  .tocgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px 14px}
+  .tocgrid a{font-size:14px; padding:3px 0; display:block}
+  .tocgrid a .n{color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; margin-right:6px}
+
+  section{margin:0 0 30px; scroll-margin-top:104px}
+  .sechead{display:flex; align-items:center; gap:10px; margin:0 0 12px; padding-top:6px}
+  .sechead .badge{
+    background:var(--accent); color:#fff; font-weight:700; font-size:13px;
+    width:26px; height:26px; border-radius:7px; display:grid; place-items:center; flex:none;
+    font-variant-numeric:tabular-nums;
+  }
+  .sechead h2{font-size:21px; margin:0; letter-spacing:-.3px}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 16px; margin:0 0 12px;
+  }
+  .card h3{font-size:15.5px; margin:0 0 8px; letter-spacing:-.1px}
+  .card h3 .tag{
+    font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--accent); background:var(--accent-soft); border:1px solid #ffd3ba;
+    padding:2px 7px; border-radius:20px; margin-left:8px; vertical-align:middle; white-space:nowrap;
+  }
+  .card p{margin:7px 0}
+  .card ul{margin:7px 0; padding-left:20px}
+  .card li{margin:4px 0}
+  .card .lead{color:var(--muted); font-size:13.5px; margin-top:-2px}
+
+  .k{background:var(--k); border-bottom:2px solid var(--kb); border-radius:3px; padding:0 3px; font-weight:600}
+  .skill{background:var(--skill); color:var(--skillink); border:1px solid var(--skillb);
+    border-radius:5px; padding:0 5px; font-weight:600; font-size:13.5px; white-space:nowrap}
+  .warnbox{background:var(--warn); border:1px solid var(--warnb); border-radius:8px; padding:8px 11px; margin:8px 0; font-size:14px}
+  .warnbox b{color:#a3271c}
+  .okbox{background:var(--good); border:1px solid #a9d9bb; border-radius:8px; padding:8px 11px; margin:8px 0; font-size:14px}
+
+  table.t{width:100%; border-collapse:collapse; margin:8px 0; font-size:13.5px}
+  table.t th,table.t td{border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top}
+  table.t th{background:#f4f1ec; font-weight:700}
+  table.t td:first-child{font-weight:600; white-space:nowrap}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:720px){ .grid2{grid-template-columns:1fr} .htop h1{font-size:17px} }
+
+  mark.hit{background:#ffe14d; color:#1c1a17; border-radius:2px; padding:0 1px}
+  .nomatch{display:none !important}
+  .noresults{display:none; text-align:center; color:var(--muted); padding:40px; font-size:15px}
+  .noresults.show{display:block}
+
+  footer{max-width:1180px; margin:0 auto; padding:20px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line)}
+
+  @media print{
+    header{position:static; background:none}
+    .searchrow,.btn,#count{display:none}
+    .card,nav.toc{break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="htop">
+    <h1>Mango Musztarda 67</h1>
+    <span class="sub">Partner · szkolenie wstępne · GPSR · Lokalnie · jakość · rynki zagraniczne</span>
+  </div>
+  <div class="searchrow">
+    <input id="q" type="search" placeholder="Szukaj… (np. „limit ofert”, „co-finance”, „monety”, „7 dni”) — działa też Ctrl+F" autocomplete="off" spellcheck="false">
+    <button class="btn on" id="filterBtn" title="Filtruj do pasujących sekcji / pokaż wszystko">Filtruj: WŁ</button>
+    <button class="btn" id="clearBtn">Wyczyść</button>
+    <span id="count"></span>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <b>Jak używać:</b> wpisz hasło w pole u góry — lista przefiltruje się do pasujących kart i podświetli trafienia (bez polskich znaków też zadziała, np. „wysylka”). Możesz też walić klasyczne <b>Ctrl+F</b> — nic nie jest zwinięte, więc przeglądarka znajdzie każdy fragment. Klawisz <b>/</b> ustawia kursor w wyszukiwarce, <b>Esc</b> czyści.
+  </div>
+
+  <nav class="toc">
+    <h2>Spis treści</h2>
+    <div class="tocgrid">
+      <a href="#sciaga"><span class="n">0</span>Szybka ściąga (TOP)</a>
+      <a href="#podstawy"><span class="n">1</span>Podstawy transakcji</a>
+      <a href="#konfiguracje"><span class="n">2</span>Allegro i konfiguracje</a>
+      <a href="#struktura"><span class="n">3</span>Struktura CX i skille</a>
+      <a href="#konta"><span class="n">4</span>Rodzaje kont</a>
+      <a href="#admin"><span class="n">5</span>Admin, regulamin, narzędzia</a>
+      <a href="#gpsr"><span class="n">6</span>GPSR</a>
+      <a href="#wystawianie"><span class="n">7</span>Wystawianie oferty</a>
+      <a href="#limity"><span class="n">8</span>Limity ofert i edycja</a>
+      <a href="#csv"><span class="n">9</span>Pliki CSV</a>
+      <a href="#dostawa"><span class="n">10</span>Dostawa, wysyłka, predykcja</a>
+      <a href="#jakosc"><span class="n">11</span>Jakość sprzedaży</a>
+      <a href="#monety"><span class="n">12</span>Monety i kampanie</a>
+      <a href="#rabaty"><span class="n">13</span>Rabaty</a>
+      <a href="#przerwa"><span class="n">14</span>Przerwa w sprzedaży / wznawianie</a>
+      <a href="#zestawienie"><span class="n">15</span>Zestawienie sprzedaży</a>
+      <a href="#reklamacje"><span class="n">16</span>Reklamacje logistyczne</a>
+      <a href="#zagranica"><span class="n">17</span>Rynki zagraniczne</a>
+      <a href="#lokalnie"><span class="n">18</span>Allegro Lokalnie</a>
+      <a href="#dostawa2"><span class="n">19</span>Dostawa: nadawanie i rozliczenia</a>
+      <a href="#promowanie"><span class="n">20</span>Promowanie i zestawy elastyczne</a>
+      <a href="#rabatyb2b"><span class="n">21</span>Rabaty B2B (duże zam. vs hurtowy)</a>
+      <a href="#lokalnie2"><span class="n">22</span>Lokalnie — dodatki z testu</a>
+      <a href="#adminki"><span class="n">23</span>Adminki — gdzie czego szukać</a>
+      <a href="#logistyka"><span class="n">24</span>Logistyka: waga, etykiety InPost</a>
+      <a href="#dodatki"><span class="n">25</span>Uzupełnienia z notatek</a>
+      <a href="#przewoznicy"><span class="n">26</span>Przewoźnicy — pełna lista + wagi</a>
+      <a href="#metody"><span class="n">27</span>Metody: rozliczenie, Smart, wymiary</a>
+      <a href="#nadawanie"><span class="n">28</span>Nadawanie, narzędzia i statusy</a>
+      <a href="#skille-log"><span class="n">29</span>Skille logistyczne + przewoźnicy</a>
+      <a href="#doreczenia"><span class="n">30</span>Doręczenia i reklamacje</a>
+      <a href="#oplaty"><span class="n">31</span>Opłaty dodatkowe / naliczenia</a>
+    </div>
+  </nav>
+
+  <!-- ============ 0 SZYBKA ŚCIĄGA ============ -->
+  <section id="sciaga">
+    <div class="sechead"><span class="badge">0</span><h2>Szybka ściąga — najczęściej pytane</h2></div>
+
+    <div class="card">
+      <h3>Liczby, które musisz mieć w głowie</h3>
+      <table class="t">
+        <tr><td>Terminy wpłat</td><td>Kup Teraz <span class="k">7 dni</span> · licytacja (przelew) <span class="k">14 dni</span> · licytacja <span class="k">30 dni</span></td></tr>
+        <tr><td>GPSR od kiedy</td><td><span class="k">13 grudnia 2024</span></td></tr>
+        <tr><td>Rynki Allegro</td><td>PL (od zawsze) · CZ <span class="k">2023</span> · SK + HU <span class="k">2024</span></td></tr>
+        <tr><td>Limit ofert (Allegro)</td><td>start <span class="k">20 000</span> → po 30 dniach jakości min. Neutralnej <span class="k">200 000</span>; podniesienie max <span class="k">+100 000</span> naraz</td></tr>
+        <tr><td>Edycja naraz</td><td>w Moim asortymencie max <span class="k">1000</span> ofert</td></tr>
+        <tr><td>Wystawianie z pliku CSV</td><td>max <span class="k">10 000</span> ofert · tylko <span class="k">konto firmowe</span></td></tr>
+        <tr><td>Limit ofert na Lokalnie</td><td><span class="k">1000</span> per kategoria głównego rzędu (nie dot. Motoryzacji i Nieruchomości)</td></tr>
+        <tr><td>Szkice / wersje robocze</td><td>dostępne <span class="k">120 dni</span></td></tr>
+        <tr><td>Zakończona oferta (Allegro)</td><td>jak nie wznowisz w <span class="k">60 dni</span> → przepada, wystawiasz od nowa</td></tr>
+        <tr><td>Serie produktowe (obrazki kategorii)</td><td>min <span class="k">5</span>, max <span class="k">12</span></td></tr>
+        <tr><td>Wskaźniki „Wysyłka w terminie" / „Szybka wysyłka"</td><td>liczone z ostatnich <span class="k">28 dni</span> (reszta miar: 30 dni)</td></tr>
+        <tr><td>Zestawienie sprzedaży</td><td>do <span class="k">2 lat</span> wstecz</td></tr>
+        <tr><td>Jakość sprzedaży</td><td>max <span class="k">500 pkt</span> · Super 300–500 · Dobry 101–299 · Neutralny 0–100 · Wymaga poprawy &lt;0</td></tr>
+        <tr><td>Monety</td><td><span class="k">1 moneta = 1,23 zł</span> · opłata dopiero przy sprzedaży</td></tr>
+        <tr><td>Co-finance (dopłata Smart)</td><td><span class="k">4,99 zł</span> po przekroczeniu darmowego limitu</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Skille — do kogo przekazać / czym się zajmuje</h3>
+      <table class="t">
+        <tr><td>Spory, dyskusje, reklamacje konsumenckie</td><td><span class="skill">PA_Finalizacja</span></td></tr>
+        <tr><td>Rozliczenia z Serwisem, opłaty, cennik</td><td><span class="skill">PA_Opłaty</span> / <span class="skill">PA_Logistyka</span> (Załącznik nr 4)</td></tr>
+        <tr><td>Zwrot prowizji</td><td><span class="skill">PA_Rabaty</span></td></tr>
+        <tr><td>„Czy zgodnie z regulaminem mogę…?"</td><td><span class="skill">PA_Zasady</span></td></tr>
+        <tr><td>Wystawianie oferty, logistyka, programy (SMART, SuperSprzedawca, jakość)</td><td><span class="skill">PA_GeneralHelp</span></td></tr>
+        <tr><td>Magazyn Allegro / One Fulfillment</td><td>przekieruj do <span class="skill">PA_AF_SalesSupport</span></td></tr>
+        <tr><td>Allegro Ads + Google Ads (promowanie ofert)</td><td><span class="skill">PA_AdsysmaOkazje</span></td></tr>
+        <tr><td>Lokalnie: monety za zakup</td><td>kolejka <span class="skill">KL_Monety</span></td></tr>
+        <tr><td>Lokalnie: monety za wystawienie oferty, Ghelp</td><td><span class="skill">PA_Ghelp</span></td></tr>
+        <tr><td>Lokalnie: zmiana danych transakcyjnych paczkomatu</td><td>proces <span class="skill">KL_DiZ_GH</span></td></tr>
+      </table>
+      <div class="warnbox"><b>Uwaga:</b> na skillu <b>Ghelp</b> nie robimy żadnej blokady. Przy <b>API/„Api product"</b> (zewnętrzne narzędzie) — odsyłamy partnera.</div>
+    </div>
+
+    <div class="card">
+      <h3>Zdania-pułapki, które lubią wracać</h3>
+      <ul>
+        <li><b>Partner każdorazowo akceptuje regulamin</b> przy KAŻDYM logowaniu do serwisu.</li>
+        <li>Do naliczenia opłat zawsze bierzemy <b>większą wagę</b> (gabarytowa vs rzeczywista).</li>
+        <li>Firma <b>nie wystawi</b> oferty na Allegro Lokalnie. Na Lokalnie licytacji po starcie <b>nie zmienisz</b>.</li>
+        <li>Na <b>allegro.cz jest tylko Kup Teraz</b> — brak licytacji.</li>
+        <li>„Tylko klienci biznesowi" → potem <b>nie zmienisz</b> na „wszyscy"; trzeba nową ofertę.</li>
+        <li>Etykiety <b>nie da się „napisać"</b> — musi być wydrukowana. Wyjątek: <b>One Box</b> — bez drukowania.</li>
+        <li><b>COMA</b> = wiadomości, które partner dostał OD NAS. <b>Message Center Admin</b> = korespondencja sprzedający ↔ klient.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 1 PODSTAWY ============ -->
+  <section id="podstawy">
+    <div class="sechead"><span class="badge">1</span><h2>Podstawy transakcji</h2></div>
+
+    <div class="card">
+      <h3>Fundament</h3>
+      <ul>
+        <li>Sprzedaż = <b>transakcja</b> → zawierana jest <b>umowa sprzedaży</b> (Sprzedający ↔ Kupujący).</li>
+        <li><b>Towar</b> = rzecz / usługa / prawo.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Oferta — 3 formy + terminy wpłat</h3>
+      <table class="t">
+        <tr><th>Forma</th><th>Jak</th><th>Termin wpłaty</th></tr>
+        <tr><td>Kup Teraz</td><td>„kupuję i płacę"</td><td><span class="k">7 dni</span> (szybka wpłata)</td></tr>
+        <tr><td>Licytacja</td><td>wygranie lub „zakończ teraz"</td><td><span class="k">14 dni</span> (przelew tradycyjny), też <span class="k">30 dni</span></td></tr>
+        <tr><td>Ogłoszenia</td><td>charakter informacyjny — <b>brak zakupu online</b></td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Ogłoszenia — 5 kategorii <span class="tag">często</span></h3>
+      <p>Ogłoszenia mają charakter informacyjny (nie ma zakupu online):</p>
+      <p><span class="k">Usługi · Wakacje · Żywe zwierzęta · Nieruchomości · Pojazdy</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 2 KONFIGURACJE ============ -->
+  <section id="konfiguracje">
+    <div class="sechead"><span class="badge">2</span><h2>Czym jest Allegro i w jakiej konfiguracji</h2></div>
+
+    <div class="card">
+      <h3>Allegro w skrócie + ekspansja</h3>
+      <ul>
+        <li><b>allegro.pl</b> = największa platforma sprzedażowa w Polsce (Sprzedający i Kupujący). <b>Konto na Allegro = konto na Allegro Lokalnie.</b></li>
+        <li>Ekspansja: <span class="k">2023</span> allegro.cz (Czechy) · <span class="k">2024</span> allegro.sk (Słowacja) i allegro.hu (Węgry) · „gdzie dalej?".</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>4 konfiguracje</h3>
+      <table class="t">
+        <tr><td>Aplikacja zakupowa allegro.pl</td><td>ograniczone zarządzanie sprzedażą — partner może np. wypłacić środki, ale <b>przez aplikację nie wystawi oferty / nie będzie mógł sprzedawać</b>.</td></tr>
+        <tr><td>Allegro Lokalnie</td><td>uproszczona wersja serwisu (allegrolokalnie.pl); głównie konta zwykłe.</td></tr>
+        <tr><td>Allegro Biznes</td><td>platforma dla kont firmowych; służy transakcjom <b>B2B (firma–firma)</b>; ten sam adres co Allegro dla kont zwykłych.</td></tr>
+        <tr><td>Archiwum Allegro</td><td><b>zamknięte w marcu 2026</b> — pytania wciąż padają, warto wiedzieć, że istniało.</td></tr>
+      </table>
+      <p class="lead">Konta zwykłe też mogą wystawiać na Allegro, ale na „zwykłym" Allegro sprzedają głównie firmy. Na Allegro Lokalnie firmy nie wystawiają.</p>
+    </div>
+
+    <div class="card">
+      <h3>Czym zajmuje się Allegro CX</h3>
+      <ul>
+        <li><b>WSPIERAMY</b> — Kupujących (pomoc w zakupach) i Sprzedających (pomoc w sprzedaży).</li>
+        <li><b>POMAGAMY</b> — odpowiadamy na pytania użytkowników.</li>
+        <li><b>PODEJMUJEMY KROKI</b> — pierwsza linia kontaktu: sugestie, zmiany w serwisie, konsultacje z Zespołami.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3 STRUKTURA ============ -->
+  <section id="struktura">
+    <div class="sechead"><span class="badge">3</span><h2>Struktura CX i skille</h2></div>
+
+    <div class="card">
+      <h3>Dwa zespoły</h3>
+      <ul>
+        <li><b>Zespół Klienta</b> — problemy i potrzeby <b>Kupujących</b> (kontakt w sprawie zakupu).</li>
+        <li><b>Zespół Partnera</b> — problemy i potrzeby <b>Sprzedawców</b> ← Twoja działka.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Poziomy obsługi Partnera</h3>
+      <p><b>FL</b> = front line (to Wy) · <b>BL / BO</b> = back line / back office · <b>TS</b> = trust &amp; safety (bezpieczeństwo najważniejsze).</p>
+    </div>
+
+    <div class="card">
+      <h3>Skille FL — wszystkie</h3>
+      <table class="t">
+        <tr><th>Faza</th><th>Skill</th><th>Czym się zajmuje</th></tr>
+        <tr><td rowspan="5">Post-sales</td><td><span class="skill">PA_Opłaty</span></td><td>rozliczenia Partnera z Serwisem</td></tr>
+        <tr><td><span class="skill">PA_Finalizacja</span></td><td>posprzedażowe wsparcie transakcyjne; spory, dyskusje, reklamacje konsumenckie</td></tr>
+        <tr><td><span class="skill">PA_Komentarze</span></td><td>moderowanie komentarzy od Kupujących</td></tr>
+        <tr><td><span class="skill">PA_Zasady</span></td><td>„Czy zgodnie z regulaminem mogę…?"</td></tr>
+        <tr><td><span class="skill">PA_Rabaty</span></td><td>zwrot prowizji</td></tr>
+        <tr><td rowspan="3">Sales</td><td><span class="skill">PA_GeneralHelp</span></td><td>wystawianie oferty, logistyka zamówień, programy (SMART, SuperSprzedawca, jakość)</td></tr>
+        <tr><td><span class="skill">PA_Logistics</span></td><td>przewoźnicy</td></tr>
+        <tr><td><span class="skill">PA_Produktyzacja</span></td><td>Katalog Produktów</td></tr>
+        <tr><td rowspan="3">Pre-sales</td><td><span class="skill">PA_Finanse</span></td><td>środki od Kupujących</td></tr>
+        <tr><td><span class="skill">PA_Konto</span></td><td>konto na Allegro</td></tr>
+        <tr><td><span class="skill">PA_Onboarding</span></td><td>rejestracja konta</td></tr>
+      </table>
+      <p class="lead">Warto się doszkolić: PA_Rabaty, PA_Zasady, PA_Finanse. Mniej polecane do „siedzenia": PA_Komentarze, PA_Onboarding.</p>
+    </div>
+
+    <div class="card">
+      <h3>Zespoły BL / BO (back office)</h3>
+      <p>BO_PARTNER_POK · BO_PARTNER_MEDIACJE · BO_PI_WT (techniczny) · BO_PI_PRODUKTYZACJA · BO_REKLAMACJELOGISTYCZNE · BO_PI_PAYMENTS · BO_KONTO · BO_MARCOPOLO</p>
+    </div>
+
+    <div class="card">
+      <h3>Zespoły TS (trust &amp; safety) <span class="tag">często</span></h3>
+      <table class="t">
+        <tr><th>Obszar</th><th>Zespół</th><th>Czym się zajmuje</th></tr>
+        <tr><td>Transakcje</td><td><b>TS_ANTYFRAUD</b> (prewencja)</td><td>włamy, phishing, wyłudzenia, oszustwa, „złoty interes", blokady konta, ostrzeżenia</td></tr>
+        <tr><td>Oferty</td><td><b>TS_OFERTA</b> (niedozwolone)</td><td>kradzież zdjęcia/opisu, zatwierdzanie oferty, wznowienie po blokadzie, blokada NO</td></tr>
+        <tr><td>Użytkownicy</td><td><b>TS_SQM</b></td><td>ograniczenie zakupowe, rozwalacze, niska jakość, podbijanki, wulgaryzmy, blokady/ostrzeżenia</td></tr>
+        <tr><td>Prawo</td><td><b>TS_WSPARCIE PRAWNE</b></td><td>interpretacja przepisów</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 4 KONTA ============ -->
+  <section id="konta">
+    <div class="sechead"><span class="badge">4</span><h2>Rodzaje kont</h2></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Konto ZWYKŁE</h3>
+        <ul>
+          <li>użytkownicy prywatni; sprzedaż ukierunkowana na <b>Allegro Lokalnie</b></li>
+          <li>faktury za usługi Allegro <b>bez numeru NIP</b></li>
+          <li>ograniczona wysyłka towaru przez Serwis; mniej promocji</li>
+          <li><b>NIE</b> może mieć statusu Super Sprzedawcy — <b>ale SMART tak</b></li>
+          <li>może korzystać z <b>zakupów na raty</b></li>
+          <li>wszystko robi w ramach <b>allegro.pl</b> (bez Sales Center)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Konto FIRMOWE</h3>
+        <ul>
+          <li>dla działalności: <b>jdg, spółki</b>, a także stowarzyszenia, fundacje, inkubatory przedsiębiorczości, działalność rolnicza</li>
+          <li>dedykowany serwis <b>Allegro Business</b>; <b>Pakiet Powitalny</b> po założeniu</li>
+          <li><b>faktury z NIP</b>; pożyczka / leasing na Allegro</li>
+          <li>może mieć <b>Super Sprzedawcę</b>, <b>Abonament</b>, <b>Wysyłam z Allegro</b></li>
+          <li><b>NIE wystawi</b> oferty na Allegro Lokalnie</li>
+          <li>sprzedaje przez osobne narzędzie <b>Sales Center</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Konto JUNIOR</h3>
+      <ul>
+        <li>dla użytkowników <b>powyżej 13 r.ż.</b>, za zgodą rodziców/opiekunów; może kupować i sprzedawać</li>
+        <li>oznaczenie pojawia się po wpisaniu <b>poprawnej (prawdziwej) daty urodzenia</b></li>
+        <li>po ukończeniu <b>18 r.ż. → automatycznie konto zwykłe</b></li>
+      </ul>
+      <p><b>Konto Junior NIE może:</b> założyć sklepu Allegro · korzystać z konta fakturowego · współdzielić konta z małżonkiem · sprzedawać/kupować w wybranych kategoriach · używać Wysyłam z Allegro · korzystać z rat.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5 ADMIN / REGULAMIN ============ -->
+  <section id="admin">
+    <div class="sechead"><span class="badge">5</span><h2>Admin, regulamin, narzędzia</h2></div>
+
+    <div class="card">
+      <h3>Admiński widok konta</h3>
+      <p>Zakładki górne: <b>General · Change history &amp; comments · Purchase · Sales · Sanctions and blockades</b>.</p>
+      <p>Sekcje: <b>User data</b> (ID, login, dane firmy, NIP, KRS, adres, EOG) · <b>Account data</b> (typ/status konta, rynek rejestracji, daty logowania) · <b>Sales Quality</b> (status np. Super, fast/on-time dispatch, rekomendacje) · <b>Finances</b> (Billing, salda PayU/P24 PLN/CZK/EUR/HUF, payout) · <b>User safety</b> (2FA, konta społecznościowe, blokady) · <b>Services</b> (SMART PL/CZ/SK/HU, usługi finansowe, fulfillment) · User Restrictions · Delivery · International Settings.</p>
+    </div>
+
+    <div class="card">
+      <h3>Regulamin Allegro <span class="tag">często</span></h3>
+      <ul>
+        <li>Podstawa prawna działania Serwisu; <b>Słowniczek pojęć</b> definiuje: Kupujący, Towar, Sprzedający, Oferta, Allegro Finanse.</li>
+        <li><b>Załączniki</b> = szczegóły, o które pyta Partner.</li>
+        <li><b>Załącznik nr 4 = Cennik</b> — „biblia" dla <span class="skill">PA_Opłaty</span> / <span class="skill">PA_Logistyka</span>; regulaminowa podstawa naliczeń w Rozliczeniach z Allegro (wszystkie opłaty i czego dotyczą).</li>
+        <li><b>Allegro Pomoc</b> = uzupełnienie regulaminu (nie obejmuje on wszystkich kwestii i procedur).</li>
+        <li><b>Logując się, Partner KAŻDORAZOWO akceptuje regulamin.</b></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Narzędzia adminowe — nie mylić <span class="tag">pułapka</span></h3>
+      <table class="t">
+        <tr><td>COMA</td><td>sprawdzanie wszystkich wiadomości, które partner <b>od nas</b> otrzymał</td></tr>
+        <tr><td>Message Center Admin</td><td>wymiana wiadomości <b>sprzedający ↔ klient</b></td></tr>
+        <tr><td>Freebox seller admin</td><td>adminka do <b>Smarta</b></td></tr>
+        <tr><td>Coins</td><td>weryfikacja monet (User ID → Coins Promises / Coins Limits)</td></tr>
+        <tr><td>Allegro Analytics</td><td>dostęp tylko z <b>aktywnym abonamentem</b></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Numery / rejestracje</h3>
+      <ul>
+        <li>Podstawowy numer uprawniający do sprzedaży na dany rynek = numer dotyczący <b>opakowań</b>. W Polsce to <b>BDO</b>.</li>
+        <li>Zamówienie nie zmieniło statusu po dodaniu listu przewozowego na „wysłane"? → prawdopodobnie partner ma <b>wyłączony abonament</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6 GPSR ============ -->
+  <section id="gpsr">
+    <div class="sechead"><span class="badge">6</span><h2>GPSR</h2></div>
+
+    <div class="card">
+      <h3>Co to jest GPSR <span class="tag">często</span></h3>
+      <ul>
+        <li>Nowe unijne przepisy obowiązujące od <span class="k">13 grudnia 2024</span> — zwiększają wymagania dot. bezpieczeństwa produktów sprzedawanych online.</li>
+        <li>Dotyczą <b>wszystkich sprzedawców</b> (też na Allegro), obowiązek przekazywania pełniejszych informacji o produktach.</li>
+        <li>Dotyczy Cię, jeśli wystawiasz w <b>określonych kategoriach</b>. W kategoriach <b>wykluczonych z GPSR</b> nic nie zmieniasz.</li>
+      </ul>
+      <p><b>Co obejmuje:</b> produkty nowe, używane, naprawione, odnowione · cała UE · rynki Allegro.pl/.cz/.sk/.hu · większość produktów.</p>
+    </div>
+
+    <div class="card">
+      <h3>Co się zmieniło — 3 obowiązkowe elementy</h3>
+      <table class="t">
+        <tr><th>#</th><th>Element</th><th>Co / kiedy</th></tr>
+        <tr><td>1</td><td>Dane producenta</td><td>imię/nazwa handlowa lub znak towarowy, adres pocztowy, e-mail, opcjonalnie telefon</td></tr>
+        <tr><td>2</td><td>Osoba odpowiedzialna w UE</td><td>wymagana, gdy producent ma siedzibę <b>poza UE</b> (np. importer, upoważniony przedstawiciel)</td></tr>
+        <tr><td>3</td><td>Informacje o bezpieczeństwie</td><td>instrukcje, ostrzeżenia, zdjęcia etykiet; formaty <b>PDF, JPG, PNG, tekst</b></td></tr>
+      </table>
+      <div class="warnbox"><b>Za zgodność ofert z prawem odpowiada SPRZEDAWCA.</b> Allegro podpowiada dane przy pomocy <b>AI</b> — zawsze sprawdź poprawność (można akceptować lub edytować, też grupowo).</div>
+    </div>
+
+    <div class="card">
+      <h3>Jak dodać dane (dla wszystkich 3 elementów)</h3>
+      <ul>
+        <li><b>Pojedynczo:</b> formularz wystawiania → sekcja „Produkty w ofercie", osobno dla każdego produktu (przy zestawie możesz wskazać różnych producentów/osoby/info).</li>
+        <li><b>Masowo:</b> Mój asortyment → zaznacz oferty → pasek edycji: Produkt → (Dane producenta / Osoba odpowiedzialna / Informacje o bezpieczeństwie) → zapisz.</li>
+        <li>Też przez <b>API Allegro</b> lub <b>plik CSV</b>. Dane producenta Allegro <b>auto-podpowiada</b> na podstawie marki.</li>
+        <li>Samodzielna lista: <b>Ustawienia sprzedaży</b> → „Dane producentów" / „Osoby odpowiedzialne".</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Kontrola ofert (GPSR)</h3>
+      <ul>
+        <li>W <b>Mój asortyment</b> filtr <b>„Niepełne dane produktu"</b> → braki: dane producenta, osoba odpowiedzialna, informacje o bezpieczeństwie lub <b>brak połączenia z Katalogiem Allegro</b>.</li>
+        <li>Uzupełnij: marka, kod producenta, <b>GTIN (EAN)</b>, numer produktu, seria, typ, rodzaj.</li>
+        <li>Parametr „Marka" zależnie od kategorii bywa: <b>Marka / Wydawnictwo / Wytwórnia / Producent</b>.</li>
+        <li>Konta powiązane: dla <b>każdego</b> trzeba osobną listę producentów/osób. Uprawnienie „Zarządzanie asortymentem" daje dostęp do edycji.</li>
+      </ul>
+      <p class="lead">Oświadczenie o zgodności z GPSR: formularz w Sales Center / w mailu rejestracyjnym; po wysłaniu w sekcji „O sprzedającym" pojawia się potwierdzenie zgodności z UE.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7 WYSTAWIANIE ============ -->
+  <section id="wystawianie">
+    <div class="sechead"><span class="badge">7</span><h2>Wystawianie oferty</h2></div>
+
+    <div class="card">
+      <h3>Start i katalog</h3>
+      <ul>
+        <li>Widok inny na koncie zwykłym, inny na firmowym (firmowe: „Przejdź do <b>Sales Center</b>" → asortyment → wystaw ofertę).</li>
+        <li>„Co chcesz sprzedać?" → wpisz/zeskanuj <b>GTIN (EAN)</b>; jak brak → „Mój produkt nie ma numeru GTIN". Wybór gotowego produktu z <b>Katalogu Allegro</b>.</li>
+        <li>Obsługa: <b>Samodzielnie</b> (magazyn u siebie) lub <b>One Fulfillment / Magazyn Allegro</b> (usługa płatna). Pytanie o magazyn Allegro → <span class="skill">PA_AF_SalesSupport</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Kluczowe pola i pojęcia <span class="tag">często</span></h3>
+      <table class="t">
+        <tr><td>Sygnatura</td><td>opcjonalny <b>wewnętrzny identyfikator, widoczny tylko dla partnera</b> — przydatny, gdy ma produkt na kilku marketplace'ach</td></tr>
+        <tr><td>Kategoria</td><td>składa się z liści kategorii; <b>kategoria główna jest na początku</b></td></tr>
+        <tr><td>Opis</td><td>tłumaczony <b>automatycznie</b> na dany rynek; jak się nie da → partner dodaje tłumaczenie sam</td></tr>
+        <tr><td>Kto może kupić</td><td>wszyscy / tylko klienci biznesowi. „Tylko biznesowi" → potem <b>nie zmienisz</b> na wszystkich, trzeba nową ofertę na allegro.pl</td></tr>
+        <tr><td>Czas wysyłki</td><td><b>realny</b> czas, jaki partner deklaruje na przygotowanie wysyłki</td></tr>
+        <tr><td>Cennik hurtowy</td><td>rabat dla klientów <b>B2B</b> zależnie od ilości sztuk</td></tr>
+        <tr><td>Zdjęcia</td><td>1. zdjęcie = miniaturka, <b>do 16 zdjęć</b>. Za dużą rozdzielczość partner <b>sam przeskalowuje</b></td></tr>
+        <tr><td>Offer lobby</td><td>tam trafia oferta zaraz po wystawieniu</td></tr>
+        <tr><td>Szkic</td><td>niedokończona oferta zapisuje się jako wersja robocza — dostępna <span class="k">120 dni</span></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Dalsze sekcje formularza</h3>
+      <ul>
+        <li><b>Parametry:</b> EAN, kod producenta, kolor, typ, materiał; certyfikaty (CE, EN 71-3, EN 716, EN 747, FSC, REACH, TÜV Rheinland, WEEE); kod taryfy celnej. „Pasuje do modelu/telefonów" (kompatybilność).</li>
+        <li><b>Dostawa i płatność:</b> partner wybiera przewoźników; cennik dostawy; formy płatności (Allegro Finanse); miejsce wysyłki.</li>
+        <li><b>Cena / faktura VAT</b> (stawki PL/CZ/SK/HU/Litwa); rabat B2B (cennik hurtowy).</li>
+        <li><b>Stan magazynowy / czas trwania:</b> do wyczerpania przedmiotów lub na określony czas; wznawianie.</li>
+        <li><b>Promowanie (tylko PL):</b> Wyróżnienie <span class="k">19 zł / 10 dni</span> (1,90 zł/dzień) · Promowanie na stronie działu <span class="k">29 zł / 10 dni</span>.</li>
+        <li><b>Reklamowanie (Allegro Ads + Google Ads):</b> nawet 5 miejsc, opłata za kliknięcie → skill <span class="skill">PA_AdsysmaOkazje</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Ponowne wystawienie + szablony</h3>
+      <div class="warnbox">
+        <b>Wystaw ponownie z pełną liczbą sztuk — różni się wg konta:</b><br>
+        • konto <b>zwykłe</b> → wznawia <b>nową ofertę na innym numerze</b> z identycznymi ustawieniami<br>
+        • konto <b>firmowe</b> → wznawia na <b>tym samym numerze</b>
+      </div>
+      <p><b>Szablon</b> zapisuje wybrane pola: stan produktu, faktura VAT, czas trwania, cennik dostawy, warunki zwrotów/reklamacji/gwarancji, usługi dodatkowe. Wybór szablonu dostępny <b>dopiero po utworzeniu co najmniej jednego</b>. Cenniki / warunki zwrotu mają <b>unikalne ID przypisane do konta</b> — przeniesienie między kontami: najlepiej zewnętrzne oprogramowanie.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8 LIMITY ============ -->
+  <section id="limity">
+    <div class="sechead"><span class="badge">8</span><h2>Limity ofert i edycja</h2></div>
+
+    <div class="card">
+      <h3>Limit ofert na Allegro <span class="tag">często</span></h3>
+      <ul>
+        <li>Nowe konto / początek sprzedaży: limit <span class="k">20 000</span> ofert.</li>
+        <li>Utrzymanie jakości sprzedaży min. na poziomie <b>Neutralnym przez 30 dni</b> → limit rośnie do <span class="k">200 000</span>.</li>
+        <li>Partner może prosić o zwiększenie — warunki: <b>zbliżenie się do 200 000</b>, podanie kategorii z największą liczbą ofert oraz argumentacji.</li>
+        <li><b>Max podniesienie o <span class="k">100 000</span> jednorazowo.</b></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Edycja i wystawianie masowe — nie mylić <span class="tag">pułapka</span></h3>
+      <table class="t">
+        <tr><td>Edycja naraz (Mój asortyment)</td><td>max <span class="k">1000</span> ofert</td></tr>
+        <tr><td>Wystawianie z pliku CSV</td><td>max <span class="k">10 000</span> ofert; <b>tylko konto firmowe</b></td></tr>
+        <tr><td>Zakończona oferta</td><td>jak partner nie kliknie „wznów" w <span class="k">60 dni</span> → przepada</td></tr>
+      </table>
+      <p class="lead">To osobna sprawa niż limit na Allegro Lokalnie (1000 per kategoria) — patrz sekcja 18.</p>
+    </div>
+  </section>
+
+  <!-- ============ 9 CSV ============ -->
+  <section id="csv">
+    <div class="sechead"><span class="badge">9</span><h2>Pliki CSV</h2></div>
+
+    <div class="card">
+      <h3>Jakie arkusze / jak zapisać</h3>
+      <ul>
+        <li>Najlepszy: <b>Microsoft Excel</b> (2010 lub nowszy). Alternatywy: LibreOffice Calc, WPS.</li>
+        <li>Partnerzy pobierają szablon w formacie <b>xls</b> → muszą zapisać jako <b>CSV</b> + ustawić <b>kodowanie UTF-8</b> (inaczej rozjadą się polskie znaki). Można odesłać do instrukcji albo dostarczyć gotowy plik.</li>
+        <li>Klucz: <b>CSV rozdzielany przecinkami + UTF-8</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Import gotowego zestawienia do Excela (kodowanie)</h3>
+      <p>Jeśli plik ma krzaki: Dane → Pobieranie danych zewnętrznych → Z tekstu → Kreator: typ <b>Rozdzielany</b>, pochodzenie <b>1250: Środkowoeuropejski (Windows)</b>, ogranicznik <b>Przecinek</b>, format kolumn <b>Ogólny</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 10 DOSTAWA ============ -->
+  <section id="dostawa">
+    <div class="sechead"><span class="badge">10</span><h2>Dostawa, wysyłka, predykcja</h2></div>
+
+    <div class="card">
+      <h3>Czas wysyłki vs czas przewozu <span class="tag">często</span></h3>
+      <table class="t">
+        <tr><td>Czas wysyłki</td><td>czas, jaki sprzedający potrzebuje na przygotowanie przesyłki <b>od otrzymania zapłaty do wysłania</b></td></tr>
+        <tr><td>Czas przewozu</td><td>czas przesyłki <b>do klienta</b></td></tr>
+        <tr><td>Przewidywany czas dostawy</td><td>widoczny na <b>formularzu dostawy i płatności</b>, na stronie „dziękujemy za zakupy" i w mailu po zakupie</td></tr>
+      </table>
+      <p>Paczka jest oznaczona jako <b>nadana</b>, gdy kurier ją <b>zeskanuje</b>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Godziny graniczne nadawania (artykuł Allegro)</h3>
+      <ul>
+        <li><span class="k">Godzina graniczna</span> = najpóźniejsza godzina, do której przewoźnik odbiera przesyłki, by wyruszyły <b>tego samego dnia</b> (u niektórych przewoźników dotyczy też odbioru z punktów/automatów).</li>
+        <li>Różnią się per przewoźnik i lokalizacja — dla większości <b>zależą od kodu pocztowego</b> (One Kurier, DPD, DHL, ORLEN, InPost, Poczta Polska).</li>
+        <li><b>Nie dotyczą stałych podjazdów</b> — jeśli przewoźnik odbiera na indywidualnych ustaleniach, obowiązują właśnie one.</li>
+        <li>Pomagają lepiej ustawić <b>godzinę wysyłki tego samego dnia</b> i wskaźniki „Wysyłka w terminie" / „Szybka wysyłka".</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Godzina wysyłki tego samego dnia — warunki</h3>
+      <ul>
+        <li>Trzeba ustawić godzinę wysyłki tego samego dnia.</li>
+        <li>Co najmniej <span class="k">10</span> zrealizowanych zamówień tego samego dnia.</li>
+        <li><span class="k">95%</span> zamówień złożonych i opłaconych do podanej godziny w ciągu <span class="k">28 dni</span> wysłanych tego samego dnia.</li>
+        <li>Partner nie ma wydłużonego czasu dostawy z powodu opóźnień z poprzedniego dnia.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Predykcja i „Wyłącz dostawy szybsze…"</h3>
+      <ul>
+        <li>Predykcja jest <b>dynamiczna</b>.</li>
+        <li><b>[Wyłącz dostawy szybsze niż moja deklaracja]</b> — pozwala zmienić przewidywany czas wysyłki, gdy partner ustawił dłuższy niż predykcja. Dotyczy ofert z deklaracją <b>2 lub 3 dni</b>; dostępna z <b>Jakość sprzedaży → Skuteczność wysyłki</b>.</li>
+        <li>Deklaracja <b>1 dzień lub „natychmiast"</b> → ten sam czas na wysyłkę (do końca dnia roboczego).</li>
+        <li><b>Sobota (InPost):</b> system musi wyliczyć predykcję na sobotę w dany dzień roboczy <b>i</b> musi być ustawiona metoda <b>Allegro Paczkomaty InPost</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Wskaźniki wysyłkowe do zapamiętania</h3>
+      <ul>
+        <li>Wskaźniki <b>„Wysyłka w terminie"</b> i <b>„Szybka wysyłka"</b> → ostatnie <span class="k">28 dni</span>.</li>
+        <li>Dane o wysyłce pozyskujemy ze <b>statusów przesyłek</b> (rzeczywiste, historyczne i aktualne). Godzina wysyłki tego samego dnia = do kiedy kupujący ma złożyć zamówienie, żeby paczka wyszła tego dnia.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 11 JAKOŚĆ ============ -->
+  <section id="jakosc">
+    <div class="sechead"><span class="badge">11</span><h2>Jakość sprzedaży (artykuł Allegro)</h2></div>
+
+    <div class="card">
+      <h3>Poziomy i punkty <span class="tag">często</span></h3>
+      <table class="t">
+        <tr><th>Punkty</th><th>Poziom</th></tr>
+        <tr><td><span class="k">300–500</span></td><td>Super</td></tr>
+        <tr><td><span class="k">101–299</span></td><td>Dobry</td></tr>
+        <tr><td><span class="k">0–100</span></td><td>Neutralny</td></tr>
+        <tr><td><span class="k">poniżej 0</span></td><td>Wymaga poprawy</td></tr>
+      </table>
+      <p>Max <span class="k">500 pkt</span>, liczone codziennie w <b>8 miarach</b>. Wynik widzisz tylko Ty; pokazujemy go sprzedającym z co najmniej 1 aktywną ofertą w 30 dni. Przy kilku rynkach liczymy z danych ze <b>wszystkich rynków</b>. Wyniki = stan na dzień poprzedni.</p>
+    </div>
+
+    <div class="card">
+      <h3>8 miar — ile punktów</h3>
+      <table class="t">
+        <tr><th>Miara</th><th>Max pkt</th><th>Okno</th></tr>
+        <tr><td>Szybka wysyłka</td><td><span class="k">160</span></td><td>28 dni</td></tr>
+        <tr><td>Polecenia od kupujących</td><td>100</td><td>30 dni</td></tr>
+        <tr><td>Średni czas odpowiedzi</td><td>100</td><td>30 dni</td></tr>
+        <tr><td>Szybkie zwroty wpłat</td><td>60</td><td>30 dni</td></tr>
+        <tr><td>Terminowe odpowiedzi</td><td>40</td><td>30 dni</td></tr>
+        <tr><td>Wysyłka w terminie</td><td>40</td><td>28 dni</td></tr>
+        <tr><td>Nierozwiązane Dyskusje</td><td>tylko odejmujemy</td><td>30 dni</td></tr>
+        <tr><td>Regulamin i zasady</td><td>tylko odejmujemy</td><td>30 dni</td></tr>
+      </table>
+      <p class="lead">Na start (pierwsza oferta lub po ≥30 dniach przerwy): <b>40 pkt</b> w Terminowe odpowiedzi + <b>60 pkt</b> w Szybkie zwroty wpłat.</p>
+    </div>
+
+    <div class="card">
+      <h3>Oznaczenia „Sprzedającego wyróżnia"</h3>
+      <ul>
+        <li>Szybka wysyłka zamówień → <b>150 pkt</b> w mierze Szybka wysyłka.</li>
+        <li>Szybka odpowiedź na pytania → <b>100 pkt</b> w mierze Średni czas odpowiedzi.</li>
+        <li>Szybki zwrot pieniędzy → <b>60 pkt</b> w mierze Szybkie zwroty wpłat.</li>
+      </ul>
+      <p class="lead">Przyznawane automatycznie; widoczne, dopóki wynik w danej mierze nie spadnie poniżej Super.</p>
+    </div>
+
+    <div class="card">
+      <h3>Dlaczego warto (poziom Neutralny lub wyższy)</h3>
+      <p>Odblokowuje m.in.: Top oferta, oznaczenie <b>Smart!</b>, Strefa Okazji, automatyczny rabat transakcyjny (zwrot prowizji), AlleObniżka, Allegro Days, Allegro Ceny, <b>udostępnianie ofert na rynkach zagranicznych</b>, SUPERCENA.</p>
+      <div class="warnbox">Spadek <b>poniżej Neutralnego</b> → możemy <b>zawiesić konto</b>. Jeśli w ofertach nie wróciło oznaczenie wyróżnienia → prawdopodobnie jakość przez <b>7 dni</b> nie utrzymała się na poziomie Neutralnym.</div>
+      <p class="lead">Super Sprzedawca: 4 warunki, z czego 2 dotyczą jakości sprzedaży. Pierwszą negatywną ocenę z 30 dni wykluczamy automatycznie (kolejną po ≥30 dniach od poprzedniej), ale nadal liczy się do procentu poleceń.</p>
+    </div>
+  </section>
+
+  <!-- ============ 12 MONETY ============ -->
+  <section id="monety">
+    <div class="sechead"><span class="badge">12</span><h2>Monety i kampanie</h2></div>
+
+    <div class="card">
+      <h3>Podstawy monet <span class="tag">często</span></h3>
+      <ul>
+        <li>Opłatę za monety naliczamy <b>dopiero w chwili sprzedaży</b>. <span class="k">1 moneta = 1,23 zł</span>.</li>
+        <li>Smart monety można dodawać <b>tylko do ofert Kup Teraz</b> — bez licytacji.</li>
+      </ul>
+      <div class="warnbox">
+        <b>Limity rabatu monetowego:</b><br>
+        • Super Sprzedawcy: max <b>50%</b> ceny przedmiotu, ale <b>nie więcej niż 100 monet</b><br>
+        • pozostali sprzedawcy: max <b>25%</b> ceny przedmiotu, ale <b>nie więcej niż 20 monet</b>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3 rodzaje kampanii monetowych</h3>
+      <p><span class="k">Pojedyncze wyróżnienia · Wyróżnienie wszystkich ofert · Automatyczne reguły</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Lokalnie: weryfikacja i przyznawanie monet</h3>
+      <ul>
+        <li>Promocja dotyczyła <b>zakupu</b> → kolejka <span class="skill">KL_Monety</span>. Dotyczyła <b>wystawienia oferty</b> → skill <span class="skill">PA_Ghelp</span>.</li>
+        <li>Weryfikacja w adminie <b>Coins</b>: User ID → zakładka <b>„Coins Promises"</b>. Status <b>NOT ACCEPTED</b> = sprzedający dostał monety, ale ich <b>nie odebrał</b> → pokieruj do zakładki Monety → [odbierz].</li>
+        <li>Brak monet mimo spełnienia warunków i upływu czasu → skonsultuj i ewentualnie przyznaj ręcznie <b>[ASSIGN COINS]</b> (Number of coins, Budget, Reason, Allegro Ticket Id, Crm Ticket Id, Description).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 13 RABATY ============ -->
+  <section id="rabaty">
+    <div class="sechead"><span class="badge">13</span><h2>Rabaty</h2></div>
+    <div class="card">
+      <h3>Rodzaje rabatów <span class="tag">pytanie na cert.</span></h3>
+      <ul>
+        <li><b>Rabaty ilościowe</b> (na ilość sztuk) — skierowane do kont <b>zwykłych/prywatnych</b>.</li>
+        <li><b>Cennik hurtowy</b> — rabat dla klientów <b>B2B</b> zależnie od ilości sztuk.</li>
+        <li><b>Rabat koszykowy / kwotowy</b> — z tego prawdopodobnie będzie pytanie.</li>
+        <li><b>Limity sztuk w ofertach</b> występują <b>tylko w kampaniach adsowych</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 14 PRZERWA ============ -->
+  <section id="przerwa">
+    <div class="sechead"><span class="badge">14</span><h2>Przerwa w sprzedaży / wznawianie</h2></div>
+    <div class="card">
+      <h3>Przerwa w sprzedaży</h3>
+      <ul>
+        <li>Funkcja <b>masowego zakończenia i wznowienia</b> ofert, maksymalnie na <span class="k">30 dni</span>.</li>
+        <li><b>Nie chroni</b> przed oprogramowaniami zewnętrznymi (tzw. API) — one dalej mogą działać.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 15 ZESTAWIENIE ============ -->
+  <section id="zestawienie">
+    <div class="sechead"><span class="badge">15</span><h2>Zestawienie sprzedaży (artykuł Allegro)</h2></div>
+    <div class="card">
+      <h3>Co to i jak wygenerować</h3>
+      <ul>
+        <li>Historia transakcji z wybranego okresu — dane maksymalnie do <span class="k">2 lat</span> wstecz (starsze → „skontaktuj się z nami").</li>
+        <li>Ścieżka: zakładka <b>Zamówienia</b> → [zestawienie sprzedaży] na dole → wybierz okres i pola → [zamów]. Dostajesz <b>mailem w formacie CSV</b>.</li>
+        <li>Zawiera dane zamówienia (order), ofert (lineItem) i usług dodatkowych (additionalService); po filtrze po <b>OrderId</b> zobaczysz wszystko pogrupowane.</li>
+        <li><b>SellerStatus:</b> new, processing, ready_for_shipment, cancelled, sent. <b>OrderDate</b> w czasie <b>UTC</b>. Jest kolumna <b>Smart</b> i <b>TrackingNumbers</b> (przewoźnik + nr listu).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 16 REKLAMACJE ============ -->
+  <section id="reklamacje">
+    <div class="sechead"><span class="badge">16</span><h2>Reklamacje logistyczne</h2></div>
+    <div class="card">
+      <h3>Pełnomocnictwo (reklamacja poza serwisem)</h3>
+      <p>Jeśli partner chce złożyć reklamację logistyczną <b>poza naszym serwisem</b>, musi pobrać pełnomocnictwo:<br>
+      <b>Ustawienia sprzedaży → Ustawienia dostawy → Reklamacje dostaw → [Pobierz Pełnomocnictwo]</b> i załączyć je dla przewoźnika.</p>
+      <p class="lead">Do naliczenia opłat / rozliczeń zawsze bierzemy <b>większą wagę</b> (gabarytowa lub rzeczywista).</p>
+    </div>
+  </section>
+
+  <!-- ============ 17 ZAGRANICA ============ -->
+  <section id="zagranica">
+    <div class="sechead"><span class="badge">17</span><h2>Rynki zagraniczne</h2></div>
+
+    <div class="card">
+      <h3>Co dochodzi na certyfikacji</h3>
+      <p>Rodzaje rynków · udostępnianie ofert · cenniki dostaw · przelicznik cen · Smart. Rynki: <b>CZ (2023), SK, HU (2024)</b>.</p>
+      <ul>
+        <li><b>allegro.cz — tylko Kup Teraz</b>, brak licytacji (częste pytanie!).</li>
+        <li><b>Przelicznik cen</b> (formularz wystawiania i Mój asortyment) — aktualizuje ceny w <b>CZK/EUR</b> wg kursu <b>Europejskiego Banku Centralnego</b>.</li>
+        <li>Terminowe odpowiedzi dla klientów zagranicznych: <b>nie liczymy czasu w dni ustawowo wolne wg polskiego kalendarza świąt</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Czego NIE udostępniamy na CZ/SK/HU</h3>
+      <p><span class="k">Cenniki hurtowe · Tagi ofertowe · Tabele rozmiarów · Promowanie ofert</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Jakość sprzedaży a rynki zagraniczne <span class="tag">MEGA często</span></h3>
+      <div class="warnbox">
+        • Jakość <b>poniżej Neutralny</b> → wszystkie nowe oferty kwalifikujące się do zagranicy są <b>automatycznie odrzucane</b>.<br>
+        • Poniżej Neutralny przez <b>7 kolejnych dni</b> → wszystkie oferty partnera zostają <b>ukryte</b> na rynkach zagranicznych.<br>
+        • Powrót do Neutralny lub wyżej i utrzymanie przez <b>co najmniej 7 dni</b> → system ponownie próbuje udostępnić oferty (o ile spełnione pozostałe wymagania).
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Smart! na rynkach zagranicznych (artykuł)</h3>
+      <p>Oferty mogą być Smart! też na CZ/SK/HU, ale warunki są <b>inne niż na .pl</b>. Ogólny wzór warunków: odpowiedni poziom jakości + min. 1 metoda kurierska + min. 1 do punktu/automatu + min. 1 płatna z góry + min. 1 płatna przy odbiorze + adres zwrotu (PL/CZ/SK/HU) + ceny w wymaganych przedziałach + poza kategoriami wykluczonymi.</p>
+      <table class="t">
+        <tr><th>Rynek</th><th>Wymagany poziom jakości</th><th>Darmowa dostawa dla kupującego (min. zakup u 1 sprzedawcy)</th><th>Dopłata za pobranie (sprzedawca dostaje)</th></tr>
+        <tr><td>CZ</td><td>wyższy niż Neutralny (lub na wszystkich kontach min. Neutralny)</td><td>299 CZK punkt/automat · 499 CZK kurier · koszt dostawy ≤ 1000 CZK</td><td>29 CZK (punkt/automat, poza DPD) / 39 CZK (kurier i całe DPD)</td></tr>
+        <tr><td>SK</td><td>wyższy niż Neutralny (lub na wszystkich kontach min. Neutralny)</td><td>12,90 EUR punkt/automat · 21,90 EUR kurier · koszt dostawy ≤ 50 EUR</td><td>0,99 EUR</td></tr>
+        <tr><td>HU</td><td><b>co najmniej Dobry</b> (lub na wszystkich kontach min. Neutralny) — HU ostrzejsze</td><td>5000 HUF punkt/automat · 9000 HUF kurier · koszt dostawy ≤ 20 000 HUF</td><td>490 HUF</td></tr>
+      </table>
+      <ul>
+        <li>Przesyłki Smart! za granicę nadajesz <b>wyłącznie przez Wysyłam z Allegro</b>.</li>
+        <li>Zwrot opłaty za przesyłkę Smart! (przy zwrocie w ramach odstąpienia lub nieodebraniu) — <b>automatyczny</b>, tylko opłata podstawowa, w formie rabatu w Rozliczeniach z Allegro.</li>
+        <li>Wyjątki od warunków: produkty niemieszczące się w automacie/punkcie (rozmiar/waga) — bez metody punkt/automat; produkty na zamówienie — bez metody za pobraniem.</li>
+      </ul>
+      <p class="lead">Kategorie wykluczone ze Smart! (m.in.): mleko początkowe, leki weterynaryjne bez recepty, waporyzatory, trafika (fajki, akcesoria papierosowe), militaria/ASG/wiatrówki i części, broń kolekcjonerska, napoje alkoholowe, fajerwerki.</p>
+    </div>
+  </section>
+
+  <!-- ============ 18 LOKALNIE ============ -->
+  <section id="lokalnie">
+    <div class="sechead"><span class="badge">18</span><h2>Allegro Lokalnie</h2></div>
+
+    <div class="card">
+      <h3>Podstawy <span class="tag">często</span></h3>
+      <ul>
+        <li>Start <span class="k">2019</span>. „Niby lokalnie, ale oferty z całej Polski". Głównie okazjonalni sprzedawcy + wszyscy kupujący.</li>
+        <li>Oferty widoczne na Allegro <b>oraz</b> Allegro Lokalnie. Konto na Allegro = konto na Lokalnie. Uproszczone wystawianie, <b>obowiązkowe zdjęcie</b>.</li>
+        <li>Możliwości: nadanie <b>Allegro Paczkomaty InPost 10,95 zł</b> oraz <b>One Box 10,49 zł</b>, wsparcie zbiórki, Smart! (darmowy oraz co-finance), Ochrona Kupujących.</li>
+        <li>Admin: <b>admin-prod-lokalnie.allegrogroup.com</b>. Adminka służy do: wyszukiwania ogłoszeń, weryfikacji listy ogłoszeń/kupionych przedmiotów, podglądu i typu ogłoszenia, edycji (uprawnione zespoły).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Rodzaje ofert i opłaty na Lokalnie</h3>
+      <ul>
+        <li>3 rodzaje: <b>Licytacja · Kup Teraz · Darmowe ogłoszenie</b>.</li>
+        <li><b>Opłata od sprzedaży 7,9%</b> ceny; za wystawienie 0 zł. Przy licytacji zawsze pokazujemy procent ceny sprzedaży.</li>
+        <li>Zakupy wieloprzedmiotowe: można kupić wiele przedmiotów od jednego sprzedającego w jednym zamówieniu („Dodaj więcej od sprzedającego"). <b>W ramach jednego zamówienia sprzedającemu przysługuje 1 przesyłka.</b> Przy różnych opcjach dostawy → odbiór osobisty lub „Poproś o warunki dostawy" (czat).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Czego NIE znajdziesz na Lokalnie <span class="tag">pułapka</span></h3>
+      <ul>
+        <li>opcji „do wyczerpania przedmiotów" / wznawiania z pełną pulą,</li>
+        <li>edycji licytacji po złożeniu ofert kupna,</li>
+        <li>wystawienia <b>więcej niż 1000 ofert</b> (limit podniesiony z 200 do <span class="k">1000</span> per kategoria głównego rzędu; <b>nie dotyczy Motoryzacji i Nieruchomości</b>),</li>
+        <li>w powiadomieniu od Lokalnie <b>nie widać wiadomości od Klientów</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Edycja / zakończenie trwającej oferty (AL)</h3>
+      <ul>
+        <li>W trwającej ofercie <b>Kup Teraz</b> i w <b>darmowym ogłoszeniu</b> zmienisz: tytuł, cenę, opis, zdjęcie, metodę dostawy, parametry.</li>
+        <li>Trwającą <b>licytację</b> edytujesz, tylko jeśli <b>nie ma jeszcze ofert licytujących</b>. Kategorii w trwającym ogłoszeniu <b>nie zmienisz</b> — trzeba zakończyć i wystawić w innej.</li>
+      </ul>
+      <div class="warnbox"><b>Nie zmienisz ogłoszenia Kup Teraz ani licytacji na darmowe ogłoszenie</b> (i odwrotnie się nie da). Możliwość zakończenia oferty jest tylko, gdy nie ma złożonych ofert kupna (dot. licytacji).</div>
+      <p class="lead">Edycja: Moje aktywne ogłoszenia → [edytuj] → zmiany → [zapisz zmiany]. Zakończenie: Moje aktywne ogłoszenia → [zakończ teraz] (w zakładce Zakończone oferta nadal będzie widoczna).</p>
+    </div>
+
+    <div class="card">
+      <h3>Dostawa: Allegro Paczkomaty InPost (AL)</h3>
+      <ul>
+        <li>Na Lokalnie od <span class="k">4.12.2020</span>. Sprzedający sam ustala cenę dostawy, max <b>10,95 zł</b>. Nie musi zakładać konta na Managerze Paczek — etykietę generuje z poziomu Allegro.</li>
+        <li>Koszt doliczamy do rozliczeń z Allegro, naliczamy <b>gdy kupujący odbierze paczkę</b> (brak odbioru = brak opłaty). Nadanie <b>wyłącznie w paczkomacie</b> (bez podjazdu kuriera). Etykieta ważna <span class="k">30 dni</span>. Etykietę wygenerujesz, gdy zamówienie ma status <b>OPŁACONE</b>.</li>
+        <li>Rozróżnij <b>Allegro Paczkomaty InPost</b> vs <b>Paczkomaty 24/7 InPost</b> — inaczej rozliczane.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Dostawa: Allegro One Box (AL)</h3>
+      <ul>
+        <li>Na Lokalnie od <span class="k">24 lipca 2023</span>. Tylko dla sprzedających z kontem <b>zwykłym C2C</b>. Układ <b>One Box → One Box</b> (bez One Punkt, bez pod drzwi).</li>
+        <li>Obsługa: <b>One Kurier + UPS</b> (cały kraj). Cennik podstawowy jak na Allegro: max <b>10,49 zł</b> niezależnie od wielkości/wagi. Dostępne też ze Smart (bez dopłaty).</li>
+        <li>Wymiary/waga: max <span class="k">41 × 38 × 64 cm</span>, do <span class="k">25 kg</span> (gabarytowa lub rzeczywista).</li>
+        <li><b>Nadanie na kodzie nadawczym — bez drukowania etykiety.</b> Opłatę naliczamy gdy kupujący odbierze; zwrot nieodebranej <b>darmowy</b>; etykieta ważna 30 dni; status <b>OPŁACONE</b>, by wygenerować. Śledzenie: <b>allegro.pl/kampania/one/kurier/sledzenie-paczki</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Smart! na Lokalnie — warunki</h3>
+      <ul>
+        <li><b>konto zwykłe</b> (firma NIE sprzeda ze Smart! na Lokalnie),</li>
+        <li>aktywny pakiet Smart! (roczny, miesięczny, Student, na Start — bez znaczenia który),</li>
+        <li>aktywne ogłoszenie <b>Kup Teraz lub Licytacja</b>,</li>
+        <li>udostępniona metoda <b>Allegro Paczkomaty InPost lub/i Allegro One Box</b>.</li>
+      </ul>
+      <p>Sprzedający <b>nie dopłaca</b> — przesyłka darmowa dla kupującego i sprzedającego. Oznaczenie Smart! przypisujemy <b>automatycznie</b>. W ramach jednej transakcji Allegro pokrywa koszt <b>tylko jednej przesyłki</b>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Limity darmowych przesyłek Smart (AL) <span class="tag">często</span></h3>
+      <table class="t">
+        <tr><th>Pakiet</th><th>Darmowe przesyłki</th></tr>
+        <tr><td>Smart roczny / miesięczny / Student</td><td><span class="k">6 na kwartał</span> (24 na rok)</td></tr>
+        <tr><td>Smart na Start</td><td><span class="k">5</span> (a po kupnie płatnego → max <span class="k">29</span> = 5 + 24 w czasie 12 mies.)</td></tr>
+      </table>
+      <p class="lead">Limit <b>się nie odnawia</b> przy zmianie pakietu w tym samym kwartale — max 6 paczek darmowych niezależnie od zmiany. <b>Allegro Mini Kurier i Allegro Kurier InPost się nie liczą.</b></p>
+    </div>
+
+    <div class="card">
+      <h3>Co-finance (AL) <span class="tag">często</span></h3>
+      <ul>
+        <li>Po wyczerpaniu limitu 6/kwartał sprzedawca C2C, który chce dalej sprzedawać ze Smart, musi wyrazić <b>zgodę na co-finance</b> (dobrowolna, bezterminowa, można wycofać w każdej chwili).</li>
+        <li>Informacja o dołączeniu pojawia się, gdy zostają <b>2 ostatnie darmowe przesyłki</b> w kwartale.</li>
+        <li>Opłata: <span class="k">4,99 zł brutto</span> (tylko dla transakcji Smart powyżej limitu; dopłata gdy cena przedmiotu min. 45 zł). Naliczana na biling w <b>Allegro Finanse</b> w momencie <b>dostarczenia paczki</b> (jak opłata za dostawę). Dla każdego rodzaju dostawy koszt taki sam.</li>
+        <li>Wyłączenie: panel „Moje Lokalnie" → Smart → „Wyłącz". Sprawdzenie w adminie: sekcja <b>Historia Smart co-finance</b> / na stronie transakcji „Opłata za transakcję Smart 4,99 zł".</li>
+        <li><b>Odnowienie limitu ręcznie:</b> jeśli zamówienie nieopłacone → limit odnawia się automatycznie; jeśli opłacone, ale nie sfinalizowane (np. sprzedane gdzie indziej, uszkodzone, klient się rozmyślił) → admin Lokalnie → karta sprzedającego (ID) → sekcja Smart → <b>„Przyznaj limit sprzedaży"</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Nadawanie przesyłki (AL) — kroki</h3>
+      <ul>
+        <li><b>Paczkomaty InPost:</b> Zamówienia od kupujących → znajdź zamówienie → [przygotuj paczkę do nadania] → wybierz rozmiar (S 8×38×64, M 19×38×64, L 41×38×64; max 20 kg) → [utwórz etykietę] → wydrukuj i naklej → nadaj w dowolnym paczkomacie (zeskanuj numer, włóż paczkę).</li>
+        <li><b>One Box:</b> Zamówienia od kupujących → szczegóły → [utwórz etykietę i nadaj paczkę] → rozmiar → potwierdź dane i wybierz One Box → [potwierdź] → pobierz etykietę lub użyj <b>kodu nadania</b> (bez drukowania) → nadaj w automacie One Box.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Zmiana danych transakcyjnych / etykiety (AL) <span class="tag">Ghelp</span></h3>
+      <ul>
+        <li>Edycja danych możliwa <b>tylko</b> przy metodzie <b>Allegro Paczkomaty InPost</b>. Sytuacje: sprzedający chce zmienić paczkomat odbiorczy; kupujący wpisał błędne dane (niedozwolone znaki w imieniu/nazwisku, stacjonarny numer telefonu). Objawy: nieskończone „tworzenie etykiety" lub błąd „Wystąpił błąd podczas tworzenia etykiety…".</li>
+        <li>Doradca <span class="skill">PA_Ghelp</span> poprawia dane na <b>FODZIE</b> (błędy podkreślone na czerwono w zakładce <b>Transakcje</b>) — wystarczy kliknąć okienko z błędnymi danymi i usunąć znaki specjalne (np. nawiasy). Wymaga kontaktu z klientem i potwierdzenia.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Usuwanie etykiety (AL)</h3>
+      <ul>
+        <li>Etykietę usuwamy na prośbę Partnera (błędny gabaryt, zmiana paczkomatu itp.). Doradca weryfikuje w Adminie, czy etykieta już wygenerowana — <b>widoczny numer przesyłki = etykieta wygenerowana</b>. Jeśli jest → usunąć [Usuń etykietę], partner wygeneruje nową.</li>
+        <li>Jeśli etykieta już <b>wykorzystana</b> (paczka nadana i zeskanowana przez kuriera) → przycisk niedostępny. Moment końca możliwości anulowania = <b>podjęcie paczki przez kuriera</b> (status „W drodze").</li>
+        <li>Ponowne wygenerowanie etykiety (gdy błędnej nie wysłano) = <b>bez dodatkowych opłat</b>. Anulowanie etykiety <b>nie wysyła powiadomień</b> (niezauważalne dla sprzedawcy i klienta). One Box: merchant sam nie zmieni punktu nadania — usuwamy etykietę, generuje nową (jak przy InPost).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Procedura zespołu Ghelp — zmiana paczkomatu / danych</h3>
+      <ol>
+        <li>Kontaktuje się sprzedawca (problem z etykietą lub prośba o zmianę paczkomatu).</li>
+        <li>Tworzysz nową sprawę na koncie <b>Kupującego</b>, w opisie wszystkie dane, przekazujesz na skill <span class="skill">KL_DiZ_GH</span>.</li>
+        <li>Numer sprawy dodajesz w notatce do sprawy sprzedającego; informujesz, że sprawa jest konsultowana; blokujesz sprawę, żeby się nie zamknęła.</li>
+        <li>Doradca <span class="skill">KL_DiZ_GH</span> kontaktuje się z klientem, wprowadza zmiany i dodaje notatkę na koncie Partnera.</li>
+        <li>Dostajesz powiadomienie o komentarzu → wracasz do sprawy i informujesz Partnera o możliwości wygenerowania nowej etykiety.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Wyłączenie automatycznego wznawiania ofert (AL) <span class="tag">często</span></h3>
+      <ul>
+        <li>Auto-wznowienie oferty/licytacji <b>po 5 dniach</b>, gdy klient kupił, ale: nie opłacił z góry (Allegro Finanse) lub nie wypełnił formularza dostawy dla przesyłki pobraniowej.</li>
+        <li>Żeby wyłączyć: przekaż na konsultacji <b>ID oferty + numer sprawy</b> — lider/wsparcie dopisze oferty do pliku.</li>
+        <li><b>Zespół Jakości Oferty ubija oferty 3× dziennie: o 10:00, 14:00 i 18:00.</b></li>
+        <li>Komunikat o usunięciu oferty jest <b>wyłącznie informacyjny</b> — nie jest tożsamy z upomnieniem/ostrzeżeniem i <b>nie wpływa na Jakość Sprzedaży</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Usuwanie zakończonych ofert (AL)</h3>
+      <ul>
+        <li>Zakończone oferty bywają widoczne w Google lub kupujący mają je zapisane. Gdy partner prosi o usunięcie z Serwisu lub wyłączenie auto-wznawiania → zgłoś liderowi (dopisze do pliku), w ciągu <b>24h</b> oferta znika z Serwisu.</li>
+        <li>Wskaż <b>numer sprawy + ID oferty</b>. <b>WAŻNE:</b> w zakładce Zakończone ogłoszenia oferta nadal będzie widoczna.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Nieruchomości i inne (AL)</h3>
+      <ul>
+        <li>Wystawienie nieruchomości (konto zwykłe lub firmowe) w kategorii Nieruchomości. Pakiety: <b>Podstawowy</b> (30 dni na Lokalnie), <b>Optymalny</b> (Lokalnie + Allegro), <b>Premium</b> (Lokalnie + Allegro + Grupa Morizon-Gratka: Morizon, Gratka, Komercyjne.pl, Domy.pl, Oferty.net, nPortal.pl).</li>
+        <li>Ograniczenia jakości: blokada/ograniczenie konta = automatyczna utrata oznaczenia Smart! (wraca po zdjęciu blokady). Usunięcie <b>6 ogłoszeń w 30 dni</b> (za naruszenia regulaminu; wliczają się też zakończone na prośbę Partnera) → blokada Smart na <b>30 dni</b>. Zdjęcie: admin → sekcja Smart → <b>„Zdejmij blokadę sprzedaży"</b> (najpierw sprawdź w CBS/CBS Show, czy oferty naprawdę zakończono na prośbę sprzedającego).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 19 DOSTAWA / ROZLICZENIA ============ -->
+  <section id="dostawa2">
+    <div class="sechead"><span class="badge">19</span><h2>Dostawa — nadawanie i rozliczenia (Allegro Delivery)</h2></div>
+
+    <div class="card">
+      <h3>Allegro Delivery — z kim się rozliczasz <span class="tag">często</span></h3>
+      <ul>
+        <li><b>Usługodawcą jest Allegro</b> — koszty dostawy <b>rozliczasz bezpośrednio z Allegro</b> (trafiają do <b>Rozliczenia z Allegro</b>, zwykle w miesiącu realizacji usługi).</li>
+        <li>Allegro odpowiada za <b>cały proces dostawy</b> (szybkość, jakość) oraz za obsługę klienta dla tych metod — <b>nie ponosisz odpowiedzialności</b> za transport ani za zgubienie/zniszczenie paczki.</li>
+        <li>Metody: <b>Allegro One</b> (One Box, One Punkt, One Kurier) + partnerzy logistyczni — <b>ORLEN Paczka</b>, DPD, DHL.</li>
+        <li>Włączasz w <b>Ustawienia dostawy → cennik → sekcja „Rozliczasz się z Allegro" → Allegro Delivery</b> (system doda wszystkie metody, stawki stałe). Rezygnacja: wyłączasz w cennikach → oferty <b>tracą Smart!</b>.</li>
+      </ul>
+      <div class="warnbox"><b>Reguła na „z kim sprzedający rozlicza się za przesyłki X":</b> jeśli metoda jest nadawana <b>za pośrednictwem Allegro</b> (Wysyłam z Allegro / Allegro Delivery, oznaczenie <b>(AD)</b>) → rozliczasz się <b>z Allegro</b> (koszt w Rozliczeniach z Allegro). Jeśli nadajesz na <b>własnej umowie</b> z przewoźnikiem → rozliczasz się <b>z przewoźnikiem</b>.</div>
+    </div>
+
+    <div class="card">
+      <h3>Jak nadać przesyłki Allegro Delivery</h3>
+      <ul>
+        <li><b>Wyłącznie</b> przez narzędzie <b>Wysyłam z Allegro</b> albo przez integrację z <b>API Wysyłam z Allegro</b> (np. Baselinker). Proces jak przy innych przewoźnikach.</li>
+        <li>Metody z dopiskiem <b>(AD)</b> muszą iść przez WzA/API — inaczej nie rozliczysz ich z Allegro (unikniesz dodatkowych kosztów).</li>
+        <li>Po zakupie <b>nie zmienisz metody dostawy</b>. Podjazd kuriera zamawiasz <b>osobno</b> dla każdego przewoźnika (nie ma jednego wspólnego podjazdu na DPD + One + ORLEN).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Max wymiary i waga (Allegro Delivery)</h3>
+      <ul>
+        <li>Punkty odbioru / automaty: do <span class="k">20 kg</span>, max <span class="k">41 × 38 × 64 cm</span>.</li>
+        <li>Przesyłki kurierskie: do <span class="k">31,5 kg</span>, max długość <span class="k">120 cm</span>, suma boków (dł.+szer.+wys.) ≤ <span class="k">220 cm</span>.</li>
+        <li>Ubezpieczenie do <b>5 000 zł</b> (dopłata do <b>15 000 zł</b>). Reklamacja do <b>12 miesięcy</b> od nadania; ukryte uszkodzenia — kupujący ma <b>7 dni</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 20 PROMOWANIE / ZESTAWY ============ -->
+  <section id="promowanie">
+    <div class="sechead"><span class="badge">20</span><h2>Promowanie ofert i zestawy elastyczne</h2></div>
+
+    <div class="card">
+      <h3>Gdzie włączyć promowanie <span class="tag">często</span></h3>
+      <p>Wyróżnienia i promowanie na stronie działu włączasz <b>w części „Opcje promowania" w formularzu wystawiania</b> (oraz z Mój asortyment / przy edycji oferty). To odpowiedź na „jak można włączyć promowanie".</p>
+    </div>
+
+    <div class="card">
+      <h3>Rodzaje wyróżnień — nie mylić <span class="tag">pułapka</span></h3>
+      <table class="t">
+        <tr><th>Typ</th><th>Efekt</th><th>Rozliczenie</th></tr>
+        <tr><td>Wyróżnienie (standardowe)</td><td>wyżej w wynikach + lista promowanych w kategorii</td><td><b>co 10 dni</b> (≈19,90 zł/10 dni), cykl odnawia się do wyłączenia</td></tr>
+        <tr><td>Wyróżnienie <b>elastyczne</b></td><td>ten sam efekt co standardowe, ale sam ustawiasz liczbę dni</td><td><b>co 1 dzień</b> (≈2,90 zł/dzień)</td></tr>
+        <tr><td>Pakiet Promo</td><td><b>wyróżnienie + pogrubienie + podświetlenie</b> (niebieskie tło, pogrubiony tytuł)</td><td>co 1 dzień (≈3,90 zł/dzień)</td></tr>
+        <tr><td>Promowanie na stronie działu</td><td>galeria na stronie działu (miniatura, tytuł, cena)</td><td>za dzień / odsłony</td></tr>
+      </table>
+      <div class="warnbox"><b>„Wyróżnienie elastyczne" na teście:</b> rozliczane <b>co 1 dzień</b> → poprawne „Trwa 1 dzień" (dowolna liczba dni). „Trwa 10 dni" = wyróżnienie <b>standardowe</b>. „Składa się z Wyróżnienia, Pogrubienia i Podświetlenia" = <b>Pakiet Promo</b>, nie elastyczne. Cykl 10-dniowy NIE dotyczy Pakietu Promo ani Wyróżnienia Elastycznego. Przy sprzedaży oferty wyróżnionej dochodzi dodatkowa prowizja. Darmowe wyróżnienia sprawdzisz w <b>Centrum Zniżek</b> (Finanse).</div>
+    </div>
+
+    <div class="card">
+      <h3>Zestaw elastyczny <span class="tag">często</span></h3>
+      <ul>
+        <li>Jeden zestaw zamiast wielu: <b>produkt główny (podstawowy)</b> + sloty z wariantami (kolor/rozmiar/dodatki). Prosty <b>rabat procentowy</b> (np. 10% taniej za zestaw), Allegro samo przelicza ceny.</li>
+        <li>Klient przy zakupie wybiera wariant albo kupuje <b>zestaw pomniejszony</b> — tylko te oferty z zestawu, które go interesują (np. sam telefon + ładowarka).</li>
+        <li>Klient może wybrać <b>tylko produkty, które masz w asortymencie / na stanie</b> — niedostępnych elementów nie pokażemy; nie stworzy też zestawu z ofert innych sprzedających.</li>
+      </ul>
+      <div class="warnbox"><b>Pytanie z testu:</b> zestaw z 3 przedmiotów udostępniony na rynek zagraniczny, ale na stanie są tylko 2 → wg szkolenia klient zobaczy <b>tylko ofertę podstawową (bez reszty zestawu)</b>. To wersja z testu — Allegro Help nie opisuje wprost tego przypadku, więc w razie czego potwierdź u prowadzącego.</div>
+    </div>
+  </section>
+
+  <!-- ============ 21 RABATY B2B ============ -->
+  <section id="rabatyb2b">
+    <div class="sechead"><span class="badge">21</span><h2>Rabaty B2B — duże zamówienie vs hurtowy</h2></div>
+
+    <div class="card">
+      <h3>Rabat na duże zamówienie (koszykowy dla firm) <span class="tag">często</span></h3>
+      <ul>
+        <li>Zniżka na <b>cały asortyment</b> od określonej kwoty zamówienia; naliczana kupującemu <b>w koszyku</b>.</li>
+        <li>Ustawić może <b>tylko sprzedający z kontem firmowym</b>. Skorzystać mogą <b>tylko kupujący przedsiębiorcy (konta firmowe)</b>.</li>
+        <li>Ustawiasz w zakładce <b>Rabat na duże zamówienie</b> → [dodaj rabat] → kwota zamówienia + % rabatu (można kilka progów). Możesz mieć <b>tylko jeden</b> taki rabat.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Czy łączy się z rabatem hurtowym? <span class="tag">pułapka</span></h3>
+      <div class="warnbox"><b>Nie.</b> Wg aktualnego artykułu Allegro Pomoc rabat koszykowy (na duże zamówienie) <b>nie łączy się</b> z rabatem hurtowym/ilościowym dla firm. Jeśli oferta łapie <b>oba</b> → naliczamy <b>tylko rabat hurtowy</b>. (Starsze materiały mówiły „łączy się" — na teście obowiązuje: <b>nie łączy się</b>.)</div>
+      <p class="lead"><b>Rabat hurtowy (cennik hurtowy):</b> rabat B2B zależny od <b>liczby sztuk</b> (przykład: 20 szt → 5%, 50 szt → 10%, 100 szt → 25%). Też tylko konta firmowe — sprzedający i kupujący na Allegro Business.</p>
+    </div>
+  </section>
+
+  <!-- ============ 22 LOKALNIE DODATKI ============ -->
+  <section id="lokalnie2">
+    <div class="sechead"><span class="badge">22</span><h2>Allegro Lokalnie — dodatkowe fakty z testu</h2></div>
+
+    <div class="card">
+      <h3>Etykieta za pośrednictwem Allegro — do jakich metod <span class="tag">często</span></h3>
+      <p>Na Allegro Lokalnie etykietę „za naszym pośrednictwem" wygenerujesz dla: <b>Allegro Paczkomaty InPost</b> oraz <b>Allegro One Box</b>. NIE dla: Kurier24 InPost, miniKurier24 InPost, One Punkt, One Kurier ani wariantów „za pobraniem".</p>
+    </div>
+
+    <div class="card">
+      <h3>Numer telefonu na Lokalnie</h3>
+      <p><b>Tak</b> — sprzedający może podać numer telefonu w <b>dedykowanej sekcji przy wystawianiu/edycji oferty</b> (a nie w opisie).</p>
+    </div>
+
+    <div class="card">
+      <h3>Ręczne wznowienie oferty na Lokalnie</h3>
+      <p>Wg testu: <b>Tak</b>, ofertę na Allegro Lokalnie można wznowić ręcznie. Osobno działa <b>auto-wznowienie po 5 dniach</b>, gdy klient nie opłaci z góry lub nie wypełni formularza dostawy przy pobraniu (patrz sekcja 18).</p>
+    </div>
+
+    <div class="card">
+      <h3>Smart na Lokalnie — szybkie potwierdzenie</h3>
+      <ul>
+        <li>Warunki oznaczenia Smart! (pełne w sekcji 18): <b>abonament Smart!</b> ORAZ oferta z metodą <b>Allegro Paczkomaty InPost lub Allegro One Box</b> — na teście trzeba zaznaczyć <b>oba</b> warunki.</li>
+        <li>Poprawne o Smart na Lokalnie: <b>6 paczek kwartalnie</b> (24/rok) oraz „można włączyć usługę <b>Smart bez limitu</b>" (co-finance <b>4,99 zł</b>). Błędne: 6 miesięcznie / 6 rocznie / „wyłączyć i włączyć abonament".</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 23 ADMINKI ============ -->
+  <section id="adminki">
+    <div class="sechead"><span class="badge">23</span><h2>Adminki — gdzie czego szukać</h2></div>
+
+    <div class="card">
+      <h3>Mapa adminek (praktyczne) <span class="tag">MEGA często</span></h3>
+      <table class="t">
+        <tr><th>Adminka</th><th>Do czego</th></tr>
+        <tr><td>MSU</td><td><b>główna adminka konta PA</b> — blokady na koncie, przejście do innych adminek, generowanie <b>zestawienia sprzedaży</b>, wysłanie tokena SMS, zgody na powiadomienia, konta powiązane po NIP. Też <b>Delivery → EPR registrations → show data</b></td></tr>
+        <tr><td>General Search (CBS)</td><td><b>baza wyjściowa</b> — gdy PA poda numer zamówienia/przesyłki a ma wiele kont, szybko odnajdziesz właściwe konto</td></tr>
+        <tr><td>Billing</td><td>wszystkie opłaty konta PA — prowizje, dostawy, Smart, opłaty dodatkowe + uznania (zwroty prowizji, $ za uznane reklamacje)</td></tr>
+        <tr><td>COMA</td><td>powiadomienia/wiadomości <b>od nas do Partnera</b> (o finansach, datach otrzymania pieniędzy)</td></tr>
+        <tr><td>Message Center Admin</td><td>e-maile <b>między PA a klientem</b> — w tym odbite/niedostarczone do klienta</td></tr>
+        <tr><td>DARS (DARES)</td><td>wszystkie <b>zamówienia</b> z konta PA — zakup, dane klienta i dostawy, przewoźnik, Smart, opłata za zamówienie</td></tr>
+        <tr><td>Show Item</td><td>dane <b>oferty</b> — parametry, opis, zdjęcia, daty wystawienia/zakończenia, zmiany, metody dostaw, zmiany kategorii, kupione sztuki (też tłumaczenie własne — ShowItemMarketplace)</td></tr>
+        <tr><td>WSAD</td><td>odzwierciedlenie <b>Wysyłam z Allegro</b> — nadane przesyłki + dane, ustawienia PA (adres wysyłki, format etykiet), umowy własne</td></tr>
+        <tr><td>Delivery Settings History</td><td>ustawienia dostawy PA — czy ma darmową dostawę od kwoty, sposób łączenia kosztów dostawy</td></tr>
+        <tr><td>Show Delivery</td><td>przesyłki <b>Allegro Delivery</b> — podstawowe info / metoda dostawy → przekazać sprawę na właściwy skill</td></tr>
+        <tr><td>Freebox seller</td><td><b>SMART</b> — czy PA spełnia warunki (konto, jakość); sprawdzisz <b>konto PA i konkretną ofertę</b>. Jeśli PA prosi o <b>wykluczenie z programu</b> lub <b>wyłączenie konkretnej metody ze Smart → robisz to tutaj</b></td></tr>
+        <tr><td>Seller Quality (SQA)</td><td><b>jakość sprzedaży</b> — wszystkie miary, raporty + warunki Super Sprzedawcy</td></tr>
+        <tr><td>Subscription Admin</td><td><b>abonament</b> — czy wykupiony, kiedy, jaki</td></tr>
+        <tr><td>Coins</td><td>adminka monetowa — przyznanie monet, ile monet ma obecnie PA</td></tr>
+        <tr><td>Discussions</td><td>dyskusje z konta PA (do sprawdzenia danych w dyskusji — tematyka PA_Finalizacja)</td></tr>
+        <tr><td>Admin Allegro Lokalnie</td><td>konto PA na Lokalnie — zamówienia, aktywne/zakończone oferty, dane dostaw, Smart</td></tr>
+      </table>
+      <p class="lead"><b>Pomocnicze (mogą się przydać):</b> Show Delivery (przesyłki Allegro Delivery — podstawowe info / metoda dostawy do przekazania na skill), Discussions (dyskusje z konta PA — tematyka PA_Finalizacja), Coins (adminka monetowa — przyznanie monet / ile PA ma monet).</p>
+    </div>
+  </section>
+
+  <!-- ============ 24 LOGISTYKA ============ -->
+  <section id="logistyka">
+    <div class="sechead"><span class="badge">24</span><h2>Logistyka — waga, etykiety InPost, Smart dostawy</h2></div>
+
+    <div class="card">
+      <h3>Waga rzeczywista vs gabarytowa <span class="tag">często</span></h3>
+      <ul>
+        <li><b>Waga rzeczywista</b> — ile przesyłka faktycznie waży.</li>
+        <li><b>Waga gabarytowa</b> (objętościowa/wymiarowa) = <b>(wysokość × długość × szerokość) ÷ przelicznik przewoźnika</b>.</li>
+        <li>Przeliczniki: <b>Delivery 6000</b> · <b>DPD za granicę 5000</b> · <b>DHL za granicę 4000</b>.</li>
+      </ul>
+      <div class="warnbox">Do naliczenia opłat zawsze bierzemy <b>większą</b> z dwóch wag (rzeczywista vs gabarytowa).</div>
+    </div>
+
+    <div class="card">
+      <h3>Etykiety InPost i konto zwykłe</h3>
+      <ul>
+        <li><b>Konto zwykłe:</b> metody dostawy to <b>InPost</b> (paczkomat, minikurier, kurier) — brak umowy własnej i innych metod. Trzeba mieć <b>Menedżer Paczek InPost</b>.</li>
+        <li>Na koncie zwykłym <b>tylko przesyłki Allegro Paczkomaty InPost są Smart</b> i rozliczane z Allegro. <b>Minikurier24 i Kurier24 InPost NIE mogą być Smart.</b></li>
+        <li>Generowanie etykiety InPost: <b>1.</b> Allegro → import Allegro InPost → zaznacz zamówienie → [przygotuj]. <b>2.</b> Allegro → przesyłki → [opłać] → [pobierz]. Wygenerowane etykiety znajdziesz w <b>MSU → Sales</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Smart — konfiguracja metod dostawy</h3>
+      <ul>
+        <li>Wymóg metod: <b>1 kurier lub 2 kurierów</b>; wariant <b>„2+3"</b> = 2 kurierów + 3 metody odbiorowe (paczkomaty / punkty odbioru), w tym co najmniej <b>jedna Allegro Delivery</b> (metody z przedrostkiem <b>ALLEGRO…</b>).</li>
+        <li><b>Allegro Kurier InPost</b> i <b>Allegro Mini Kurier InPost</b> <b>nie liczą się</b> do Smart.</li>
+        <li>Smart za pobraniem = <b>4,99 zł</b>. Wykluczenie konkretnej metody ze Smart robisz we <b>Freebox</b> — trwa <b>24h</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 25 UZUPEŁNIENIA ============ -->
+  <section id="dodatki">
+    <div class="sechead"><span class="badge">25</span><h2>Uzupełnienia z notatek (logistyka / ogólne)</h2></div>
+
+    <div class="card">
+      <h3>Predykcja i wysyłka — doprecyzowania</h3>
+      <ul>
+        <li>Historyczny czas w kontekście dostawy = <b>do 90 dni wstecz</b>.</li>
+        <li>W zakładce <b>Zamówienia</b> PA widzi 2 przedziały (czas wysyłki + czas na wysłanie) oraz przewidywany czas dostawy (predykcja).</li>
+        <li>Cutoff (godzina wysyłki tego samego dnia) → sprawa na konsultację lub raport. Raport on-time dispatch: <b>CBS → SQA → ID partnera → on time dispatch → raport full XLSX</b>.</li>
+        <li><b>„Wyłącz dostawy szybsze niż moja deklaracja"</b> (deklaracja 2–3 dni, w Jakość sprzedaży → Skuteczność wysyłki): <b>po 10 dniach wraca do ustawień — trzeba ustawić od nowa</b>.</li>
+        <li>Oferta po wystawieniu trafia do <b>ofert lobby — max 2h</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Adminki do konkretnych spraw + jakość</h3>
+      <ul>
+        <li>Zestawienie sprzedaży generujesz: <b>CBS General Search → User ID → MSU → (niebieski kwadrat po prawej) → General Sales Summary → Generate</b>. Ponad <b>2 lata</b> wstecz nie istnieje — jedynie kopia danych <b>RODO</b>.</li>
+        <li>Status zamówienia nie zmienił się po dodaniu listu przewozowego → <b>wyłączony abonament</b> (sprawdzasz w <b>Subscription Admin</b>); trzeba zmieniać ręcznie lub przez oprogramowanie.</li>
+        <li>Dane jakości aktualizowane <b>codziennie rano ~7–9</b> (30 dni; „wysyłka w terminie" i „szybka wysyłka" = 28 dni). Jakość w adminie <b>SQA</b>. Super Sprzedawca przyznawany automatycznie po <b>4 kryteriach</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Promowanie, VAT, przesyłki nietypowe</h3>
+      <ul>
+        <li><b>Opcje promowania</b> (wyróżnienia) oraz <b>promowanie monetami</b> — tylko <b>konto firmowe</b> z jakością min. <b>Neutralną</b>.</li>
+        <li>Firma musi deklarować <b>stawki VAT</b>.</li>
+        <li><b>Uciążliwa przesyłka</b> (niestandardowa) — dochodzi dodatkowy koszt (temat na cert: „czym jest uciążliwa przesyłka i jaki koszt").</li>
+        <li>Allegro Lokalnie: <b>jedna etykieta = jedna przesyłka</b>; nie spakujesz dwóch przedmiotów w jedną paczkę.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Rynki zagraniczne — doprecyzowania</h3>
+      <ul>
+        <li><b>Recykling UE:</b> numer uprawniający do sprzedaży na rynek = numer <b>opakowaniowy PPWR/LUCID</b>. <b>BDO</b> = baza danych o produktach i opakowaniach oraz gospodarce odpadami. Sprawdzisz w <b>MSU → Delivery → EPR registrations → show data</b>.</li>
+        <li>Rzecz <b>używana</b> nie trafi na rynek zagraniczny — <b>chyba że Motoryzacja</b>.</li>
+        <li>Automatyczne przeliczanie cen działa <b>tylko z abonamentem profesjonalnym</b>; inaczej ręcznie. Kurs wg <b>Europejskiego Banku Centralnego</b>. <b>Replacer</b> = przelicznik ustawiony automatycznie, <b>Seller</b> = ustawiony samodzielnie. Wyłączenie przelicznika, zanim przeliczy → może wyjść niższy koszt (przerwany proces).</li>
+        <li><b>Reguły cenowe:</b> automatyczne ustalanie najniższej ceny — podaj zakres; nie porównujemy z ofertami niskiej jakości.</li>
+        <li>Tłumaczenie własne oferty dodasz przez <b>ShowItemMarketplace</b> (Show Item).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Konto gość i Allegro Analytics</h3>
+      <ul>
+        <li><b>Konto gość:</b> sprzedający <b>nie może</b> poprosić o dopłatę. Kupowanie jako gość <b>nie jest w Polsce dostępne</b>.</li>
+        <li><b>Allegro Analytics:</b> dostęp wymaga abonamentu po <b>obu</b> stronach — i konto nadające dostęp, i analityk muszą mieć abonament (choćby najtańszy).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 26 PRZEWOŹNICY ============ -->
+  <section id="przewoznicy">
+    <div class="sechead"><span class="badge">26</span><h2>Przewoźnicy — pełna lista + wagi</h2></div>
+
+    <div class="card">
+      <h3>Metody dostaw Allegro PL → PL (3 grupy) <span class="tag">często</span></h3>
+      <ul>
+        <li><b>Allegro Delivery:</b> Allegro One (Punkt, Box) [obsł. DPD], Allegro One Kurier, ORLEN Paczka, DHL, DPD.</li>
+        <li><b>Allegro InPost:</b> Allegro Paczkomaty InPost, Allegro miniKurier24 InPost, Allegro Kurier24 InPost. <b>To JEDYNE metody Allegro dostępne dla kont zwykłych.</b></li>
+        <li><b>Z umową własną:</b> Allegro Kurier / Odbiór w Punkcie / Automat Pocztex, Allegro Zadbano, Allegro Ambro Express, Allegro Przesyłka polecona, Allegro SUUS Logistics, Allegro MiniPrzesyłka, Allegro No Limit, Allegro DHL Palety.</li>
+      </ul>
+      <p class="lead">Allegro Delivery: One (Punkt/Box) zawsze włączone, ORLEN zawsze, DHL zawsze, One Kurier gdy S w zasięgu usługi, DPD zawsze (można wyłączyć tylko dostawę do automatu).</p>
+    </div>
+
+    <div class="card">
+      <h3>Metody zagraniczne (International)</h3>
+      <ul>
+        <li><b>PL → CZ / SK / HU:</b> Allegro International Kurier / Automat / Punkt odbioru; przewoźnicy: <b>Packeta</b> (punkt/automat), <b>DPD</b>, <b>DHL</b> zależnie od rynku.</li>
+        <li><b>PL → UE:</b> Allegro Kurier do <span class="k">23 z 27 państw UE</span> — poza: <b>Francja, Cypr, Irlandia, Malta</b>.</li>
+        <li><b>Allegro International, Pocztex, InPost, Packeta NIE stosują wagi gabarytowej.</b></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Waga gabarytowa — dzielniki <span class="tag">często</span></h3>
+      <p>Waga gabarytowa (wymiarowa) = <b>(wysokość × długość × szerokość) ÷ dzielnik</b>. Dzielnik: <b>Allegro Delivery 6000</b>, <b>DPD za granicę 5000</b>, <b>DHL za granicę 4000</b>. Do naliczenia opłat zawsze bierzemy <b>większą</b> z wag (rzeczywista vs gabarytowa).</p>
+    </div>
+  </section>
+
+  <!-- ============ 27 METODY: ROZLICZENIE/SMART/WYMIARY ============ -->
+  <section id="metody">
+    <div class="sechead"><span class="badge">27</span><h2>Metody dostaw — rozliczenie, Smart, wymiary</h2></div>
+
+    <div class="card">
+      <h3>Allegro InPost <span class="tag">często</span></h3>
+      <ul>
+        <li><b>Rozliczenie:</b> paczki <b>Smart → z Allegro</b>; pozostałe → <b>z InPostem</b>. Nadanie przez <b>Manager Paczek</b> (gdy brak umowy własnej) albo WZA/MP (gdy umowa).</li>
+        <li><b>Smart:</b> tylko <b>Allegro Paczkomaty InPost</b> mogą być Smart. Zwrot nieodebranej przesyłki Smart — <b>bezpłatny</b>.</li>
+      </ul>
+      <table class="t">
+        <tr><th>Metoda</th><th>Max waga</th><th>Max wymiary</th></tr>
+        <tr><td>Allegro Paczkomaty InPost</td><td>25 kg</td><td>41 × 38 × 64 cm</td></tr>
+        <tr><td>Allegro miniKurier24 InPost</td><td>10 kg</td><td>suma boków 160 cm, max bok 80 cm</td></tr>
+        <tr><td>Allegro Kurier24 InPost</td><td>10–30 kg</td><td>—</td></tr>
+      </table>
+      <div class="warnbox"><b>Podjazd InPost (cennik):</b> 1 paczka <b>7,80 zł</b> · 2 → 7,02 · 3 → 6,24 · 4 → 5,46 · <b>5 i więcej → bezpłatny</b>. <b>Niewykorzystana etykieta:</b> zwrot kosztów przez formularz InPost — tylko <b>poza Smart</b> (etykieta Smart = 0 zł, nie ma czego reklamować).</div>
+    </div>
+
+    <div class="card">
+      <h3>Allegro Pocztex</h3>
+      <p><b>Rozliczenie z Allegro.</b> Nadanie: <b>WZA + e-nadawca</b> (podjazdu nie zamówisz przez WZA). <b>Smart: tak.</b></p>
+      <table class="t">
+        <tr><th>Metoda</th><th>Max waga</th><th>Zwrot nieodebranej</th><th>Max wymiary</th></tr>
+        <tr><td>Allegro Kurier Pocztex</td><td>20 kg</td><td>14,99 zł</td><td>suma 210 cm (max bok 90)</td></tr>
+        <tr><td>Allegro Odbiór w Punkcie Pocztex</td><td>20 kg</td><td>14,99 zł</td><td>65 × 40 × 42 cm</td></tr>
+        <tr><td>Allegro Automat Pocztex</td><td>20 kg</td><td>14,99 zł</td><td>42 × 40 × 65 cm</td></tr>
+        <tr><td>Allegro Przesyłka Polecona</td><td>1 kg</td><td>7,99 zł</td><td>suma 70 cm (max 50, min 6)</td></tr>
+        <tr><td>Allegro Mini Przesyłka</td><td>0,5 kg</td><td>bezpłatny</td><td>32,5 × 23 × 2 cm</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Allegro Delivery</h3>
+      <p><b>Rozliczenie z Allegro</b>; nadanie <b>tylko przez WZA</b>; <b>Smart: tak</b>; zwrot i podjazd <b>bezpłatne</b>.</p>
+      <table class="t">
+        <tr><th>Rodzaj</th><th>Max waga</th><th>Max wymiary</th></tr>
+        <tr><td>Automaty (One Box, ORLEN, DHL BOX 24/7)</td><td>20 kg</td><td>64 × 41 × 38 cm</td></tr>
+        <tr><td>Automat DPD Pickup</td><td>20 kg</td><td>59 × 41 × 38 cm</td></tr>
+        <tr><td>Punkty odbioru (One Point, ORLEN, DHL, DPD)</td><td>20 kg</td><td>64 × 41 × 38 cm</td></tr>
+        <tr><td>Kurier One / DHL (pod drzwi)</td><td>31,5 kg</td><td>długość 120, suma boków 220 cm (WZA 120×60×60)</td></tr>
+        <tr><td>Kurier DPD (pod drzwi)</td><td>31,5 kg</td><td>długość 150, suma boków 300 cm (WZA 150)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 28 NADAWANIE / STATUSY ============ -->
+  <section id="nadawanie">
+    <div class="sechead"><span class="badge">28</span><h2>Nadawanie, narzędzia i statusy</h2></div>
+
+    <div class="card">
+      <h3>Narzędzia nadawcze <span class="tag">często</span></h3>
+      <ul>
+        <li><b>Wysyłam z Allegro (WZA):</b> dla wszystkich metod Allegro Standard <b>OPRÓCZ Allegro InPost</b> (dla InPost: umowa własna lub Manager Paczek InPost).</li>
+        <li><b>Manager Paczek InPost:</b> tylko Allegro InPost. Rejestracja <b>manager.paczkomaty.pl</b> → powiąż z Allegro (Allegro → Import Allegro InPost). Etykieta: [przygotuj] (numer <b>jeszcze NIE widoczny</b>) → [Przesyłki] → [opłać] (Smart = 0 zł, poza Smart trzeba mieć doładowane saldo). Klucz <b>API ShipX</b> do WZA: Moje konto → API.</li>
+        <li><b>e-nadawca:</b> tylko Pocztex, <b>opcjonalne</b> (Pocztex można też przez WZA).</li>
+        <li><b>DPD Online:</b> <b>NIE</b> używać do nadawania na umowie Allegro (przedrostek „Allegro") → błędne rozliczenie.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Numery przesyłek (nadanie poza WZA)</h3>
+      <ul>
+        <li>Przez <b>WZA / Manager Paczek / e-nadawca / Baselinker</b> zintegrowane z WZA → numer i status <b>automatycznie</b>.</li>
+        <li><b>Poza WZA, numer AUTOMATYCZNIE</b> (jeśli S poda <b>zamaskowany adres mailowy klienta</b> z zakładki Zamówienia): InPost, Poczta Polska, DPD, DHL, ORLEN Paczka, Packeta, DTS/Zadbano, SUUS, No Limit, Ambro Express, FedEx, GLS, PickPack, Geis (po zgłoszeniu u przewoźnika).</li>
+        <li><b>Poza WZA, numer RĘCZNIE</b> (przewoźnicy zagraniczni — m.in. PostNL, PostNord, Ceska/Slovenska Posta, China Post/EMS, Raben, DB Schenker, DSV, GLS CZ/SK, TNT, Meest, Japan Post, La Poste, 4PX, Cainiao, Latvia/Lithuanian/Austrian/Belgium post): <b>S musi ręcznie dodać numer</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Statusy zamówienia (opłacone z góry)</h3>
+      <p><span class="k">OCZEKUJE NA NADANIE</span> (środki na saldzie) → <span class="k">OPŁACONE</span> → <span class="k">WYSŁANA</span> (S wygenerował etykietę i nadał) → <span class="k">W DRODZE</span> (kurier odebrał od S) → <span class="k">DORĘCZONA</span>.</p>
+      <ul>
+        <li>Opłatę za nadanie naliczamy S — <b>wyjątek:</b> Allegro InPost <b>bez Smart</b> (przewoźnik nalicza od razu) oraz metody na <b>umowie własnej</b> (partner rozlicza się z przewoźnikiem).</li>
+        <li>Paczka oznaczona jako <b>nadana</b>, gdy <b>kurier ją zeskanuje</b> (nie punkt/automat wysyłki ani odbioru).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 29 SKILLE LOGISTYCZNE + PRZEWOŹNICY ============ -->
+  <section id="skille-log">
+    <div class="sechead"><span class="badge">29</span><h2>Skille logistyczne + kontakt z przewoźnikami</h2></div>
+
+    <div class="card">
+      <h3>Kolejki per metoda dostawy <span class="tag">MEGA często</span></h3>
+      <table class="t">
+        <tr><th>Metoda</th><th>Skill / kolejka</th></tr>
+        <tr><td>Allegro One (Punkt, Box)</td><td><span class="skill">PA_LastMile</span></td></tr>
+        <tr><td>Allegro One Kurier</td><td><span class="skill">PA_One_Kurier</span></td></tr>
+        <tr><td>Allegro Delivery (ORLEN)</td><td><span class="skill">PA_Allegro_Delivery</span></td></tr>
+        <tr><td>Allegro Delivery (DHL)</td><td><span class="skill">PA_AD_New_Carrier</span></td></tr>
+        <tr><td>Allegro Delivery (DPD)</td><td><span class="skill">PA_AD_DPD</span></td></tr>
+        <tr><td>Allegro International</td><td><span class="skill">PA_Hybrid_Delivery_PL</span> (PA_Hybrid)</td></tr>
+        <tr><td>WE|DO</td><td><span class="skill">PA_Wedo</span></td></tr>
+        <tr><td>Pozostałe metody dostaw</td><td>zajmujemy się na <span class="skill">PA_Logistyka</span></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>PA_Logistyka — co bierzemy, co przekazujemy</h3>
+      <ul>
+        <li><b>Bierzemy (PRZED etykietą):</b> sposób i warunki nadania, generowanie etykiety, zmiana danych przed etykietą, opłaty ogólnie, rezygnacja z Allegro Delivery, ustalanie stałych podjazdów.</li>
+        <li><b>Przekazujemy (PO etykiecie):</b> status przesyłki, problem z dostawą / przesyłką / podjazdem / kurierem / automatem.</li>
+        <li><b>Przed przekierowaniem w sprawie braku podjazdu</b> — sprawdź, czy partner wygenerował etykietę i zamówił kuriera <b>przed godziną graniczną</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Infolinie przewoźników <span class="tag">przydatne</span></h3>
+      <table class="t">
+        <tr><th>Przewoźnik</th><th>Telefon</th><th>Godziny</th></tr>
+        <tr><td>InPost (hasło na infolinię)</td><td>12 444 24 56</td><td>pn–pt 7–22, sob 8–20, nd/święta 8–16</td></tr>
+        <tr><td>DPD krajowe</td><td>22 777 77 71</td><td>pn–pt 9–17</td></tr>
+        <tr><td>DHL międzynarodowe</td><td>42 634 53 95</td><td>pn–pt 9–17</td></tr>
+        <tr><td>SUUS Logistics</td><td>42 209 22 96</td><td>—</td></tr>
+        <tr><td>Zadbano</td><td>22 397 50 88</td><td>pn–pt 8–18, sob 9–15</td></tr>
+        <tr><td>No Limit</td><td>603 315 971</td><td>pn–pt 8–16</td></tr>
+        <tr><td>Poczta Polska</td><td>43 842 06 12</td><td>pn–pt 8–20</td></tr>
+        <tr><td>Packeta</td><td>22 103 20 89</td><td>pn–pt 9–17</td></tr>
+      </table>
+      <p class="lead">Domyślnie dzwonimy. Powitanie: „Dzień dobry, z tej strony [Imię nazwisko], zespół Allegro, rozmowa nagrywana". Czekasz &gt;2–3 min → rozłącz się i wyślij maila.</p>
+    </div>
+
+    <div class="card">
+      <h3>Zasada 5 dni + sprawa podrzędna</h3>
+      <ul>
+        <li><b>Konsultacja mailowa z przewoźnikiem: max 5 dni</b> (zablokuj sprawę, przypomnienie na 5 dni). Jeśli przewoźnik poda inny termin (np. 14 dni na szukanie paczki) → przekaż ten termin partnerowi.</li>
+        <li><b>Sprawę podrzędną</b> zakładasz od razu, gdy: infolinia poza godzinami, czekanie &gt;2–3 min, przewoźnika nie ma na liście (DPD/ORLEN międzynarodowe), przewoźnik nie obsługuje tematu telefonicznie (DHL międzynarodowe), lub sprawa dotyczy &gt;5 przesyłek (tag „Tel. do przewoźnika – powyżej 5").</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 30 DORĘCZENIA I REKLAMACJE ============ -->
+  <section id="doreczenia">
+    <div class="sechead"><span class="badge">30</span><h2>Doręczenia i reklamacje</h2></div>
+
+    <div class="card">
+      <h3>Zasady doręczeń u przewoźników <span class="tag">często</span></h3>
+      <ul>
+        <li><b>InPost (kurier):</b> 2 próby; po 2. nieudanej → Punkt Obsługi Paczek (POP) na <b>3 dni robocze</b> (awizo SMS/e-mail/aplikacja).</li>
+        <li><b>Poczta Polska / Allegro Pocztex:</b> 1 próba → placówka pocztowa na <b>7 dni</b>.</li>
+        <li><b>DHL / DPD za granicę:</b> przekierowanie do punktu już <b>po 1. nieudanej próbie</b> (większość UE).</li>
+        <li><b>Gabaryty:</b> No Limit — brak limitu prób, dopłata za kolejną; Ambro Express — awizo, ponowna dostawa z płatnikiem; SUUS — ponowna dostawa płatna <b>+40%</b>, brak decyzji w 1 dzień = magazynowanie płatne.</li>
+      </ul>
+      <p class="lead">Gdy status wskazuje przekierowanie/awizo i były już próby doręczenia → <b>nie konsultuj z przewoźnikiem</b>, wyjaśnij mechanizm i odeślij do kupującego (przekroczenie terminu = zwrot paczki).</p>
+    </div>
+
+    <div class="card">
+      <h3>Reklamacje — kto jest uprawniony</h3>
+      <table class="t">
+        <tr><th>Droga · zdarzenie</th><th>Uprawniony</th></tr>
+        <tr><td>PA→KL, KL nie odebrał</td><td>PA</td></tr>
+        <tr><td>PA→KL, KL odebrał (uszkodzenie/opóźnienie)</td><td>KL i PA</td></tr>
+        <tr><td>KL→PA, PA nie odebrał</td><td>KL</td></tr>
+        <tr><td>KL→PA, PA odebrał</td><td>KL i PA</td></tr>
+        <tr><td>zaginięcie PA→KL / KL→PA</td><td>PA / KL</td></tr>
+        <tr><td>opłata</td><td>PA</td></tr>
+      </table>
+      <p class="lead">Zawsze najpierw sprawdź, czy partner jest stroną uprawnioną do złożenia reklamacji.</p>
+    </div>
+
+    <div class="card">
+      <h3>Reklamacje — procedura per metoda</h3>
+      <ul>
+        <li><b>Allegro Paczkomaty InPost (Smart) / Pocztex / DPD / UPS:</b> uszkodzenie/opóźnienie/zaginięcie → skieruj do przewoźnika z <b>pełnomocnictwem</b> (Ustawienia dostawy) LUB do formularza w Sales Center. Opłaty → przeanalizuj i wyjaśnij.</li>
+        <li><b>Metody międzynarodowe Allegro Standard</b> (np. Kurier DPD/DHL Czechy): <b>złóż reklamację</b>.</li>
+        <li><b>Packeta:</b> rekomenduj kontakt <b>reklamacje@packeta.pl</b> (środki wprost na konto partnera); jak odmówi — przyjmij reklamację.</li>
+        <li><b>Allegro Delivery:</b> przekaż na kolejkę <b>Delivery</b> (partner: Sales Center → Zamówienia i zwroty → Zamówione paczki → Szczegóły → [Reklamuj]).</li>
+        <li><b>Allegro International:</b> przekaż na <b>PA_Hybrid</b>.</li>
+        <li>Nadał <b>całkowicie poza narzędziami Allegro</b> → sam składa reklamację u przewoźnika.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Reklamacje — zasady + korekta</h3>
+      <ul>
+        <li><b>1 reklamacja = 1 konto = 1 powód = 1 zamówienie</b> (może być kilka paczek) <b>= 1 przewoźnik</b>.</li>
+        <li><b>Zwrot opłaty Smart NIE jest reklamacją</b> (osobna procedura zwrotów Smart). Żądanie zwrotu opłaty podstawowej → zarejestruj zgłoszenie, nie odsyłaj.</li>
+        <li><b>Uszkodzenie:</b> zgłoś max <b>7 dni</b> od doręczenia (zdjęcia opakowania z zewnątrz i wewnątrz + zawartości; przesyłki do CZ: też zdjęcia wszystkich etykiet + faktura).</li>
+        <li><b>Korekta po uznaniu reklamacji:</b> do <b>30 dni</b> od uznania; po 30 dniach → konsultacja na Teams, ręczne przyznanie korekty.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 31 OPŁATY DODATKOWE ============ -->
+  <section id="oplaty">
+    <div class="sechead"><span class="badge">31</span><h2>Opłaty dodatkowe / naliczenia</h2></div>
+
+    <div class="card">
+      <h3>Najczęstsze naliczenia <span class="tag">często</span></h3>
+      <ul>
+        <li><b>Niestandardowa (uciążliwa) przesyłka</b> — sprawdź w <b>WSAD</b>, czy partner sam tak jej nie oznaczył.</li>
+        <li><b>Przekroczenie wagi</b> — porównaj rzeczywistą i gabarytową (÷6000/5000/4000), sprawdzisz w WSAD.</li>
+        <li><b>Dodatkowa Ochrona</b> (ubezpieczenie) — liczona <b>sumarycznie</b> dla wszystkich przesyłek w zamówieniu.</li>
+        <li><b>Przekierowanie paczki</b> — zawsze spada na <b>nadawcę (partnera)</b>, nawet jeśli przekierował kupujący.</li>
+        <li><b>Zwrot do nadawcy</b> — płatny dla partnera, gdy klient nie odbierze.</li>
+        <li><b>Sobota</b> — nadanie w piątek <b>po godzinie granicznej</b> = zlecenie sobotnie (dopłata).</li>
+        <li><b>Przepakowanie</b> — opłata za poprawę naruszonego zabezpieczenia paczki.</li>
+        <li><b>Gabaryt InPost</b> — zmiana skrytki (np. B→A), decyduje weryfikacja przewoźnika.</li>
+        <li><b>Zlecenie odbioru DPD / UPS</b> — gdy partner oddaje <b>mniej niż 4 paczki</b> naraz, każda dostaje opłatę dodatkową (nawet przy umowie na stały podjazd lub nadaniu w PUDO zamiast oddziale).</li>
+      </ul>
+      <div class="warnbox">Spis możliwych naliczeń: <b>Załącznik 4</b>. Opłaty na koncie S sprawdzisz w <b>Billing Admin</b>; partner widzi analogiczne dane w <b>Rozliczenia z Allegro</b>.</div>
+    </div>
+  </section>
+
+  <div class="noresults" id="noResults">Brak trafień dla tego hasła. Spróbuj innego słowa (np. samego rdzenia: „monet", „wznaw", „etykiet").</div>
+</main>
+
+<footer>
+  Ściąga złożona z Twoich materiałów: notatki (Część 1–3), prezentacja Allegro CX, screeny „Allegro Lokalnie" (1–3) oraz 4 artykuły Allegro Pomoc (godziny graniczne, zestawienie sprzedaży, Jakość mojej sprzedaży, Smart na rynkach zagranicznych). Część liczb pochodzi z notatek ze szkolenia — jeśli prowadzący poda inną wartość, trzymaj się wersji z certyfikacji. Materiał pomocniczy do nauki.
+</footer>
+
+<script>
+(function(){
+  const q = document.getElementById('q');
+  const count = document.getElementById('count');
+  const filterBtn = document.getElementById('filterBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const noResults = document.getElementById('noResults');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const sections = Array.from(document.querySelectorAll('section'));
+  let filterOn = true;
+
+  function fold(s){
+    return s.replace(/[łŁ]/g, m => m==='ł'?'l':'L')
+            .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+            .toLowerCase();
+  }
+
+  function clearMarks(root){
+    root.querySelectorAll('mark.hit').forEach(m=>{
+      const parent=m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+
+  function highlight(card, fq){
+    if(!fq) return;
+    const walker=document.createTreeWalker(card, NodeFilter.SHOW_TEXT, {
+      acceptNode(n){
+        if(!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p=n.parentNode;
+        if(p && p.closest && p.closest('script,style,mark')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const orig=node.nodeValue;
+      const f=fold(orig);
+      if(f.length!==orig.length) return; // pozycje muszą się zgadzać
+      let idx=f.indexOf(fq);
+      if(idx<0) return;
+      const frag=document.createDocumentFragment();
+      let cursor=0;
+      while(idx>=0){
+        if(idx>cursor) frag.appendChild(document.createTextNode(orig.slice(cursor,idx)));
+        const mk=document.createElement('mark'); mk.className='hit';
+        mk.textContent=orig.slice(idx, idx+fq.length);
+        frag.appendChild(mk);
+        cursor=idx+fq.length;
+        idx=f.indexOf(fq, cursor);
+      }
+      if(cursor<orig.length) frag.appendChild(document.createTextNode(orig.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function run(){
+    const raw=q.value.trim();
+    cards.forEach(c=>clearMarks(c));
+    const fq=fold(raw);
+
+    if(!fq){
+      cards.forEach(c=>c.classList.remove('nomatch'));
+      sections.forEach(s=>s.classList.remove('nomatch'));
+      count.textContent='';
+      noResults.classList.remove('show');
+      return;
+    }
+
+    let matched=0;
+    cards.forEach(c=>{
+      const hit=fold(c.textContent).includes(fq);
+      if(hit){ matched++; highlight(c, fq); c.classList.remove('nomatch'); }
+      else { c.classList.toggle('nomatch', filterOn); }
+    });
+    sections.forEach(s=>{
+      const anyVisible=s.querySelector('.card:not(.nomatch)');
+      s.classList.toggle('nomatch', filterOn && !anyVisible);
+    });
+
+    count.textContent = matched ? (matched+(matched===1?' karta':' kart')) : '0 wyników';
+    noResults.classList.toggle('show', filterOn && matched===0);
+  }
+
+  q.addEventListener('input', run);
+  clearBtn.addEventListener('click', ()=>{ q.value=''; run(); q.focus(); });
+  filterBtn.addEventListener('click', ()=>{
+    filterOn=!filterOn;
+    filterBtn.textContent='Filtruj: '+(filterOn?'WŁ':'WYŁ');
+    filterBtn.classList.toggle('on', filterOn);
+    run();
+  });
+
+  document.addEventListener('keydown', e=>{
+    if(e.key==='/' && document.activeElement!==q){ e.preventDefault(); q.focus(); }
+    if(e.key==='Escape' && document.activeElement===q){ q.value=''; run(); q.blur(); }
+  });
+})();
+</script>
+</body>
+</html>
